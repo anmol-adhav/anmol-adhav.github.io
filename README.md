@@ -33,7 +33,6 @@ anmol-adhav.github.io/
 ├── js_main.js              # ORCID API integration for publications
 ├── assets/                 # Images (profile photo, icons)
 ├── css/                    # External stylesheets (light/blue themes)
-├── files/                  # Downloadable files (CV PDF)
 └── research_Version2.md    # Research summary markdown draft
 ```
 
@@ -44,7 +43,6 @@ anmol-adhav.github.io/
 - **Light / Dark mode** — system preference detection with manual toggle (🌙 / ☀️)
 - **Mobile-responsive** — sticky mobile header with hamburger menu and slide-in sidebar drawer
 - **ORCID integration** — publications auto-loaded from the public ORCID API (`0000-0002-3504-8675`) on every page load, sorted by year
-- **CV download** — direct PDF download link in the sidebar
 - **SEO-ready** — `robots.txt`, `sitemap.html`, and meta description tags included
 - **No dependencies** — zero npm packages, no build step, pure static HTML
 
