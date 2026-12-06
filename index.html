@@ -349,6 +349,11 @@
       width: 100%;
     }
     .pdb-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .pdb-thumb-empty {
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-soft); color: var(--accent);
+      font: 700 1.4rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
     .pdb-body { padding: 0.55rem 0.7rem 0.65rem; display: flex; flex-direction: column; gap: 0.15rem; flex: 1; }
     .pdb-id {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -890,22 +895,15 @@
       <section id="structures">
         <h2>PDB structures</h2>
         <p class="muted">
-          Structures from my work deposited in the Protein Data Bank, grouped by publication. Details load live
+          Published structures from my work in the Protein Data Bank, grouped by paper. Details load live
           from the RCSB PDB; click a thumbnail to explore the model in 3D.
         </p>
-        <div id="pdb-structures" data-ids="5Z6H 5Z66 8OYQ 8OYZ 8OZ9 8P3N 8P3R 8P59 8PF2 8P9Y 8P99">
+        <!-- data-keep: unpublished entries to show anyway (PDB IDs or compound names).
+             Other unpublished entries stay hidden until RCSB lists their paper. -->
+        <div id="pdb-structures" data-ids="5Z6H 5Z66 8OYQ 8OYZ 8OZ9 8P3N 8P3R 8P59 8PF2 8P9Y 8P99" data-keep="QUI-SV-383">
           <p class="muted">Loading structures from the RCSB PDB…</p>
         </div>
-        <noscript>
-          <p class="inline-links">
-            <a href="https://www.rcsb.org/structure/5Z6H">5Z6H</a> <a href="https://www.rcsb.org/structure/5Z66">5Z66</a>
-            <a href="https://www.rcsb.org/structure/8OYQ">8OYQ</a> <a href="https://www.rcsb.org/structure/8OYZ">8OYZ</a>
-            <a href="https://www.rcsb.org/structure/8OZ9">8OZ9</a> <a href="https://www.rcsb.org/structure/8P3N">8P3N</a>
-            <a href="https://www.rcsb.org/structure/8P3R">8P3R</a> <a href="https://www.rcsb.org/structure/8P59">8P59</a>
-            <a href="https://www.rcsb.org/structure/8PF2">8PF2</a> <a href="https://www.rcsb.org/structure/8P9Y">8P9Y</a>
-            <a href="https://www.rcsb.org/structure/8P99">8P99</a>
-          </p>
-        </noscript>
+        <noscript><p class="muted">Enable JavaScript to see the structure list.</p></noscript>
       </section>
 
       <!-- PUBLICATIONS (ORCID) -->

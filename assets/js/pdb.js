@@ -2,6 +2,9 @@
    To add or remove a structure, edit the data-ids attribute on
    <div id="pdb-structures">. Metadata is fetched live from the RCSB PDB
    Data API in the visitor's browser and grouped by primary publication.
+   Entries without a journal publication are hidden unless named in
+   data-keep (comma-separated PDB IDs or compound names, e.g. "QUI-SV-383");
+   they appear automatically once RCSB records the paper.
    The Mol* 3D viewer is loaded only when someone clicks "3D view". */
 (function () {
   "use strict";
@@ -28,9 +31,52 @@
     }).join(" ");
     return out.charAt(0).toUpperCase() + out.slice(1);
   }
-  function thumb(id) {
-    var l = id.toLowerCase();
-    return "https://cdn.rcsb.org/images/structures/" + l.substring(1, 3) + "/" + l + "/" + l + "_assembly-1.jpeg";
+  /* Candidate thumbnail URLs, tried in order until one loads (image paths on
+     the PDB CDNs have changed over the years). */
+  function thumbs(id) {
+    var l = id.toLowerCase(), mid = l.substring(1, 3);
+    return [
+      "https://cdn.rcsb.org/images/structures/" + l + "_assembly-1.jpeg",
+      "https://cdn.rcsb.org/images/structures/" + mid + "/" + l + "/" + l + "_assembly-1.jpeg",
+      "https://www.ebi.ac.uk/pdbe/static/entry/" + l + "_deposited_chain_front_image-400x400.png",
+      "https://www.ebi.ac.uk/pdbe/static/entry/" + l + "_deposited_chain_front_image-200x200.png"
+    ];
+  }
+  // On error, advance to the next candidate; after the last, show a placeholder.
+  function nextThumb(img) {
+    var list = (img.getAttribute("data-srcs") || "").split("|").filter(Boolean);
+    if (list.length) {
+      img.setAttribute("data-srcs", list.slice(1).join("|"));
+      img.src = list[0];
+    } else {
+      var btn = img.parentNode;
+      img.remove();
+      btn.classList.add("pdb-thumb-empty");
+      btn.textContent = btn.getAttribute("data-pdb");
+    }
+  }
+
+  /* Publication status from the RCSB primary citation. Entries without a
+     journal publication (no DOI and no year, or "To be published") count as
+     unpublished. */
+  function isPublished(e) {
+    var c = e.rcsb_primary_citation;
+    if (!c) return false;
+    if (c.pdbx_database_id_DOI) return true;
+    return !!c.year && !/to be published|unpublished/i.test(c.journal_abbrev || "");
+  }
+  function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  /* Unpublished entries are shown only if listed in data-keep, by PDB ID or by a
+     compound name that appears in the title or a ligand name. */
+  function isKept(e, keep) {
+    if (!keep.length) return false;
+    var hay = [e.rcsb_id, e.struct && e.struct.title];
+    (e.nonpolymer_entities || []).forEach(function (n) {
+      var c = n.nonpolymer_comp && n.nonpolymer_comp.chem_comp;
+      if (c) { hay.push(c.id); hay.push(c.name); }
+    });
+    var text = norm(hay.join(" "));
+    return keep.some(function (k) { return k && text.indexOf(norm(k)) >= 0; });
   }
   function method(m) {
     if (!m) return "";
@@ -64,7 +110,7 @@
     var a = el("article", { class: "pdb-card" });
     a.innerHTML =
       '<button type="button" class="pdb-thumb" data-pdb="' + id + '" aria-label="Open ' + id + ' in the 3D viewer">' +
-      '<img loading="lazy" src="' + thumb(id) + '" alt="Biological assembly of PDB ' + id + '" width="300" height="300"></button>' +
+      '<img loading="lazy" src="' + thumbs(id)[0] + '" data-srcs="' + thumbs(id).slice(1).join("|") + '" alt="Biological assembly of PDB ' + id + '" width="300" height="300"></button>' +
       '<div class="pdb-body">' +
       '<div class="pdb-id">' + id + "</div>" +
       '<h4 class="pdb-title">' + esc(sentence(e.struct && e.struct.title)) + "</h4>" +
@@ -78,21 +124,32 @@
     return a;
   }
 
-  function render(root, entries, order) {
+  function render(root, entries, order, keep) {
     root.innerHTML = "";
     var groups = {};
     entries.forEach(function (e) {
-      var c = e.rcsb_primary_citation || {};
-      var key = c.title ? c.title : "~unpublished";
+      var pub = isPublished(e);
+      if (!pub && !isKept(e, keep)) return; // unpublished and not whitelisted: hidden
+      var c = pub ? e.rcsb_primary_citation : {};
+      var key = pub ? c.title : "~unpublished";
       (groups[key] = groups[key] || { cit: c, items: [] }).items.push(e);
     });
+    if (!Object.keys(groups).length) {
+      root.innerHTML = '<p class="muted">No published structures to show yet.</p>';
+      return;
+    }
     Object.keys(groups).sort(function (a, b) {
+      if (a === "~unpublished") return 1;
+      if (b === "~unpublished") return -1;
       var ya = groups[a].cit.year || 0, yb = groups[b].cit.year || 0;
       return yb - ya;
     }).forEach(function (k) {
       var g = groups[k];
       var head = el("div", { class: "pdb-group" });
-      if (g.cit.title) {
+      if (k === "~unpublished") {
+        head.innerHTML = '<h3 class="pdb-group-title">Released, publication in preparation</h3>' +
+          '<p class="muted">' + g.items.length + " structure" + (g.items.length > 1 ? "s" : "") + "</p>";
+      } else if (g.cit.title) {
         var doi = g.cit.pdbx_database_id_DOI;
         head.innerHTML = '<h3 class="pdb-group-title">' + (doi ? '<a href="https://doi.org/' + esc(doi) + '" target="_blank" rel="noopener noreferrer">' + esc(sentence(g.cit.title)) + "</a>" : esc(sentence(g.cit.title))) + "</h3>" +
           '<p class="muted">' + esc([g.cit.journal_abbrev, g.cit.year].filter(Boolean).join(" · ")) + " · " + g.items.length + " structure" + (g.items.length > 1 ? "s" : "") + "</p>";
@@ -106,11 +163,10 @@
     });
   }
 
-  function fallback(root, ids) {
-    root.innerHTML = '<p class="muted">Structure details could not be loaded from the RCSB PDB right now; links still work.</p>';
-    var grid = el("div", { class: "pdb-grid" });
-    ids.forEach(function (id) { grid.appendChild(card({ rcsb_id: id, struct: { title: "PDB " + id } })); });
-    root.appendChild(grid);
+  // Without RCSB metadata the publication status is unknown, so show no cards
+  // rather than risk listing unpublished entries.
+  function fallback(root) {
+    root.innerHTML = '<p class="muted">Structure details could not be loaded from the RCSB PDB right now. Please try again later.</p>';
   }
 
   /* ── Mol* viewer in a dialog ── */
@@ -175,10 +231,16 @@
     var ids = (root.getAttribute("data-ids") || "").split(/[\s,]+/).filter(Boolean).map(function (s) { return s.toUpperCase(); });
     if (!ids.length) return;
 
+    var keep = (root.getAttribute("data-keep") || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+
     root.addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-pdb]");
       if (b) open3D(b.getAttribute("data-pdb"));
     });
+    // image errors don't bubble, so listen in the capture phase
+    root.addEventListener("error", function (ev) {
+      if (ev.target && ev.target.tagName === "IMG") nextThumb(ev.target);
+    }, true);
     var dlg = document.getElementById("mol-dialog");
     if (dlg) {
       document.getElementById("mol-close").addEventListener("click", function () { dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
@@ -191,8 +253,8 @@
       .then(function (j) {
         var entries = j && j.data && j.data.entries ? j.data.entries.filter(Boolean) : [];
         if (!entries.length) throw new Error("empty");
-        render(root, entries, ids);
+        render(root, entries, ids, keep);
       })
-      .catch(function () { fallback(root, ids); });
+      .catch(function () { fallback(root); });
   });
 })();
