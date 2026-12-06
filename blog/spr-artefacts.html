@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPR Artefacts, Interactively | Anmol Adhav</title>
+  <meta name="description" content="An interactive guide to surface plasmon resonance (SPR) artefacts: mass-transport limitation, bulk and DMSO effects, heterogeneity, non-specific binding, regeneration and unmeasurable off-rates.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="../tools/index.html">Tools</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page-narrow article">
+    <div class="breadcrumb"><a href="../blog.html">Blog</a> / Biophysics</div>
+    <h1>Watching mass transport happen: an interactive guide to SPR artefacts</h1>
+    <p class="post-meta">December 2026 · Biophysics · Interactive · ~12 min read</p>
+
+    <p class="lead">
+      A global 1:1 fit to SPR sensorgrams always converges to <em>something</em>, and the evaluation software will
+      happily report ka, kd and KD to three significant figures. This guide shows, with a live simulator, how each
+      common artefact bends those numbers, and which checks catch it.
+    </p>
+
+    <h2>The model everyone fits</h2>
+    <p>
+      In the 1:1 Langmuir model, analyte A at constant concentration C binds immobilised ligand with association
+      rate constant k<sub>a</sub> and dissociates with k<sub>d</sub>. The response R (in RU) is proportional to the
+      amount of complex, up to the surface capacity R<sub>max</sub>:
+    </p>
+    <div class="eq">dR/dt = k<sub>a</sub>·C·(R<sub>max</sub> − R) − k<sub>d</sub>·R &nbsp;&nbsp;&nbsp; K<sub>D</sub> = k<sub>d</sub> / k<sub>a</sub></div>
+    <p>
+      During injection, R rises exponentially towards an equilibrium level with observed rate
+      k<sub>obs</sub> = k<sub>a</sub>C + k<sub>d</sub>. Afterwards it decays with k<sub>d</sub>. Fitting all
+      concentrations at once (a <em>global</em> fit) is what separates k<sub>a</sub> from R<sub>max</sub>. Every artefact
+      below breaks one of the model's assumptions: that C at the surface equals C in the injected sample, that all
+      sites are identical, that the signal comes only from specific binding, or that each cycle starts from a clean
+      surface.
+    </p>
+
+    <h2>Mass transport: when delivery is slower than binding</h2>
+    <p>
+      Analyte reaches the sensor surface by flow and then diffusion through an unstirred layer. If the surface
+      captures analyte faster than it can be delivered, the concentration right at the surface drops below the bulk
+      concentration. The standard two-compartment description adds a transport coefficient k<sub>t</sub>:
+    </p>
+    <div class="eq">dR/dt = ( k<sub>a</sub>C(R<sub>max</sub> − R) − k<sub>d</sub>R ) / ( 1 + k<sub>a</sub>(R<sub>max</sub> − R)/k<sub>t</sub> )</div>
+    <p>
+      The denominator tells you when to worry: when k<sub>a</sub>·R<sub>max</sub> approaches or exceeds k<sub>t</sub>.
+      That happens with fast-associating analytes (antibodies, many protein–protein interactions) on dense surfaces
+      at low flow. k<sub>t</sub> grows only with the cube root of the flow rate, so turning the flow up helps less
+      than you might hope. Lowering ligand density is usually the stronger lever.
+    </p>
+    <p>The symptoms are distinctive once you know them:</p>
+    <ul>
+      <li>association phases that look <strong>linear</strong> rather than exponential, especially at high concentration;</li>
+      <li>dissociation that is <strong>slower</strong> than the true k<sub>d</sub>, because released analyte rebinds before it is washed away;</li>
+      <li>a 1:1 fit that leaves systematic residuals and <strong>underestimates k<sub>a</sub></strong>, often several-fold;</li>
+      <li>an apparent R<sub>max</sub> that exceeds what the immobilisation level allows.</li>
+    </ul>
+    <p>
+      The simulator below opens on a fast-on antibody (k<sub>a</sub> = 1.5 × 10⁶ M⁻¹s⁻¹) captured at 450 RU and
+      run at 10 µL/min, where k<sub>a</sub>·R<sub>max</sub> is about three times k<sub>t</sub>. The 1:1 fit misses
+      k<sub>a</sub> by more than five-fold. Then try the two fixes. Switch the kinetic model to <em>1:1 + mass
+      transport</em> and the true constants come back. Or, better, change the experiment: drag
+      <strong>Surface capacity</strong> down to ~40 RU and <strong>Flow rate</strong> up to 75–100 µL/min, and
+      the plain 1:1 model works again.
+    </p>
+
+    <div class="embed">
+      <div id="spr-embed"></div>
+      <p class="embed-caption">Live SPR simulator. Every chip above the controls loads one of the artefacts discussed in this post. <a href="../tools/spr.html?scenario=mtl">Open full screen</a>.</p>
+    </div>
+
+    <p>
+      Fitting a transport term is a useful diagnostic, but it is not a cure: k<sub>t</sub> is correlated with
+      k<sub>a</sub>, and the transport model will also absorb unrelated problems. In the simulator, the check
+      only blames mass transport when the transport model brings the residuals down to the noise level. The
+      experimental test is cleaner. Run the same concentration series at two or three flow rates. If the curves
+      change with flow, transport is involved.
+    </p>
+
+    <h2>Bulk shifts and DMSO</h2>
+    <p>
+      Anything that changes the refractive index of the solution produces signal: salt, glycerol, and above all the
+      DMSO that small molecules are dissolved in. About 1% DMSO gives on the order of 1,000 RU of bulk response,
+      against a specific signal that may be 10–20 RU for a fragment. Reference-cell subtraction removes most of it.
+      Because the reference and active surfaces exclude different volumes, though, a residual offset remains that
+      scales with the DMSO mismatch between sample and running buffer. A solvent-correction curve removes it.
+    </p>
+    <p>
+      Load the <a href="../tools/spr.html?scenario=fragment"><em>Fragment with DMSO mismatch</em></a> scenario:
+      a 0.1% mismatch leaves a few RU of offset that inflates the low-concentration responses, and the fitted KD comes
+      out too tight. Tick <strong>DMSO solvent correction</strong> and the bias disappears. The same scenario also
+      shows a second point: with a dissociation half-life under a second, the rate constants sit at the edge of what
+      the instrument can resolve, and the steady-state KD is the number to trust.
+    </p>
+
+    <h2>Surface heterogeneity</h2>
+    <p>
+      Random amine coupling can immobilise a protein in several orientations, some of which bind differently. A small
+      population of slow-dissociating sites gives a <strong>biphasic dissociation</strong>: a fast initial drop and a
+      long tail that no single exponential can follow. The <a href="../tools/spr.html?scenario=hetero"><em>Heterogeneous
+      surface</em></a> scenario shows the signature in the residuals, and a kinetic KD that drifts away from the
+      steady-state value. Before reaching for a two-site model, it is usually better to fix the surface (capture
+      coupling, a site-specific tag) than to fit around it.
+    </p>
+
+    <h2>Non-specific binding</h2>
+    <p>
+      Sticky analytes add a fast, non-saturable component that keeps growing with concentration. The give-away is an
+      R<sub>max</sub> above the theoretical maximum:
+    </p>
+    <div class="eq">R<sub>max, theoretical</sub> = R<sub>ligand</sub> × (MW<sub>analyte</sub> / MW<sub>ligand</sub>) × binding sites</div>
+    <p>
+      If the fit needs more signal than every immobilised ligand binding one analyte could produce, something else is
+      binding. The <a href="../tools/spr.html?scenario=nsb"><em>Non-specific binding</em></a> scenario fails exactly
+      this check, and its steady-state isotherm never plateaus. Additives (BSA, surfactant, salt), a reference surface
+      that mimics the active one, or a different chip chemistry are the usual remedies.
+    </p>
+
+    <h2>Incomplete regeneration</h2>
+    <p>
+      If each regeneration leaves some analyte bound, the next cycle starts with fewer free sites. Because
+      concentration series usually run from low to high, the highest concentrations under-report, and no single set of
+      global parameters can describe all cycles. The <a href="../tools/spr.html?scenario=regen"><em>Incomplete
+      regeneration</em></a> scenario leaves 35% behind after every cycle. Watch the residuals and the fitted
+      R<sub>max</sub>. A regeneration scouting experiment, or single-cycle kinetics for interactions that cannot be
+      regenerated, avoids the problem.
+    </p>
+
+    <h2>Off-rates too slow to measure</h2>
+    <p>
+      For very tight complexes, a few minutes of dissociation may show almost no decay. A k<sub>d</sub> of
+      10⁻⁵ s⁻¹ loses only about 0.3% in five minutes, well inside the noise. The fit still reports a
+      value, but it is not a measurement. The <a href="../tools/spr.html?scenario=slowoff"><em>Off-rate too
+      slow</em></a> scenario reports what such data can actually support, an upper limit on k<sub>d</sub> and on
+      KD, and how long the dissociation would need to be to see ~5% decay.
+    </p>
+
+    <h2>The cross-check worth doing every time</h2>
+    <p>
+      When the 1:1 model holds and the injections reach equilibrium, the kinetic KD (k<sub>d</sub>/k<sub>a</sub>)
+      and the steady-state KD (from plotting the equilibrium response against concentration) should agree within
+      about two-fold. They fail in different ways: mass transport distorts the kinetics, while non-specific binding
+      and heterogeneity distort the steady state. Agreement between two independent routes is one of the simplest
+      signs that a model is right. The simulator always shows both, and flags when equilibrium was not reached, in
+      which case the steady-state value is biased and should not be used for the comparison.
+    </p>
+
+    <h2>A short checklist</h2>
+    <ul>
+      <li>Ligand density as low as gives acceptable signal; flow as high as the instrument allows.</li>
+      <li>Reference subtraction, buffer blanks (double referencing) and, for compounds, solvent correction.</li>
+      <li>Concentrations spanning roughly 0.1–10× KD.</li>
+      <li>Residuals at the level of the baseline noise, without systematic shape.</li>
+      <li>Fitted R<sub>max</sub> at or below the theoretical maximum.</li>
+      <li>Dissociation long enough to see at least ~5% decay, or kd reported as an upper limit.</li>
+      <li>Kinetic and steady-state KD within ~2-fold when equilibrium is reached.</li>
+      <li>A flow-rate test whenever mass transport is suspected.</li>
+    </ul>
+
+    <p class="muted" style="margin-top:2rem">
+      The simulator integrates the rate equations numerically, and the transport model uses the standard
+      quasi-steady-state two-compartment approximation. It is a teaching tool, not a substitute for your instrument's
+      evaluation software. Related: <a href="mst-kd-upper-bound.html">when your MST Kd is only an upper bound</a> ·
+      <a href="../tools/index.html">all tools</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="../blog.html">Blog</a></footer>
+
+  <script src="../tools/js/core.js"></script>
+  <script src="../tools/js/plot.js"></script>
+  <script src="../tools/js/spr.js"></script>
+  <script>BF.SPR.mount(document.getElementById("spr-embed"), { scenario: "mtl" });</script>
+</body>
+</html>

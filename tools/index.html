@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biophysics Tools | Anmol Adhav</title>
+  <meta name="description" content="Interactive, browser-based teaching tools for biophysical binding assays: MST affinity fitting and SPR kinetics, with realistic artefacts and quality checks.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="index.html" aria-current="page">Tools</a>
+        <a href="mst.html">MST</a>
+        <a href="spr.html">SPR</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <h1>Biophysics fitting tools</h1>
+    <p class="lead">
+      Interactive labs for the binding assays I use most. Each one simulates realistic data from the underlying
+      physics, fits it live, and runs the quality checks I wish someone had shown me early on. Move a slider and watch
+      a well-behaved experiment turn into a misleading one. Each tool also fits your own data, entirely in your browser.
+    </p>
+
+    <div class="card-grid">
+      <article class="card">
+        <div class="eyebrow">Microscale thermophoresis</div>
+        <h2><a href="mst.html">MST fitting lab</a></h2>
+        <p class="meta">Kd with ligand depletion · Hill · signal-to-noise · titration regime</p>
+        <p>Fit dose–response curves with the depletion-corrected Kd model or the Hill equation, compare them by AICc,
+          and see when a Kd is really just an upper bound.</p>
+        <p class="muted">Scenarios:
+          <a href="mst.html?scenario=titration">titration regime</a> ·
+          <a href="mst.html?scenario=weak">no bound plateau</a> ·
+          <a href="mst.html?scenario=aggregation">aggregation vs cooperativity</a> ·
+          <a href="mst.html?scenario=fluor">fluorescence change</a> ·
+          <a href="mst.html#fit">fit your own data</a></p>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Surface plasmon resonance</div>
+        <h2><a href="spr.html">SPR kinetics lab</a></h2>
+        <p class="meta">Global 1:1 and mass-transport fits · steady state · artefacts</p>
+        <p>Simulate sensorgrams from the rate equations, then add mass transport, bulk and DMSO effects, heterogeneity,
+          non-specific binding or poor regeneration, and see how each one distorts the fitted ka, kd and KD.</p>
+        <p class="muted">Scenarios:
+          <a href="spr.html?scenario=mtl">mass transport</a> ·
+          <a href="spr.html?scenario=fragment">DMSO mismatch</a> ·
+          <a href="spr.html?scenario=hetero">heterogeneity</a> ·
+          <a href="spr.html?scenario=slowoff">slow off-rate</a> ·
+          <a href="spr.html#fit">fit your own data</a></p>
+      </article>
+    </div>
+
+    <h2 style="margin-top:2.2rem;font-size:1.2rem">Background reading</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3><a href="../blog/mst-kd-upper-bound.html">When your MST Kd is only an upper bound</a></h3>
+        <p class="meta">Ligand depletion, the titration regime, and what a Hill coefficient can and cannot tell you.</p>
+      </article>
+      <article class="card">
+        <h3><a href="../blog/spr-artefacts.html">Watching mass transport happen</a></h3>
+        <p class="meta">An interactive guide to the SPR artefacts that most often mislead a kinetic fit.</p>
+      </article>
+    </div>
+
+    <p class="muted" style="margin-top:2rem">
+      How these work: everything runs client-side in plain JavaScript with no tracking and no uploads. Fits use
+      Levenberg–Marquardt least squares, checked against SciPy. These are teaching tools: they explain
+      what your instrument software is doing, they don't replace it.
+    </p>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a></footer>
+</body>
+</html>

@@ -320,7 +320,84 @@
       color: var(--text-muted);
     }
 
-    
+    /* ── PDB structures ─────────────────────────────────── */
+    .pdb-group { margin-top: 1.1rem; }
+    .pdb-group-title { font-size: 0.98rem; margin: 0 0 0.1rem; line-height: 1.35; }
+    .pdb-group .muted { margin: 0 0 0.4rem; }
+    .pdb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.4rem;
+    }
+    .pdb-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-sidebar);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pdb-thumb {
+      display: block;
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      cursor: zoom-in;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+    }
+    .pdb-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .pdb-body { padding: 0.55rem 0.7rem 0.65rem; display: flex; flex-direction: column; gap: 0.15rem; flex: 1; }
+    .pdb-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .pdb-title { font-size: 0.86rem; font-weight: 600; margin: 0; line-height: 1.35; color: var(--text-main); }
+    .pdb-meta { font-size: 0.78rem; color: var(--text-muted); }
+    .pdb-meta abbr { text-decoration: underline dotted; cursor: help; }
+    .pdb-links { margin-top: auto; padding-top: 0.35rem; display: flex; gap: 0.8rem; font-size: 0.82rem; }
+    .link-btn {
+      background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer;
+    }
+    .link-btn:hover { text-decoration: underline; }
+    #mol-dialog {
+      width: min(1000px, 94vw);
+      max-height: 90vh;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-sidebar);
+      color: var(--text-main);
+    }
+    #mol-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+    .mol-head {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--border); font-size: 0.9rem;
+    }
+    .mol-head strong { margin-right: auto; }
+    .mol-head button {
+      background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--text-main);
+      font: inherit; padding: 0.15rem 0.6rem; cursor: pointer;
+    }
+    #mol-viewer { position: relative; width: 100%; height: min(70vh, 640px); }
+    #mol-status { padding: 0.6rem 0.9rem; font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ── Tools section ──────────────────────────────────── */
+    .tool-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 0.6rem;
+    }
+    .tool-cards .project h3 { margin-top: 0.1rem; }
+    .eyebrow {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted);
+    }
+
 
     /* ── Mobile: hamburger nav ─────────────────────────── */
     .hamburger {
@@ -455,7 +532,7 @@
         <img src="assets/profile.jpeg" alt="Profile photo of Anmol Adhav">
       </div>
       <div class="name">Anmol Adhav</div>
-      <div class="role">Postdoctoral Researcher · Structural Biology</div>
+      <div class="role">Structural Biologist · PhD</div>
     </div>
 
     <div>
@@ -469,7 +546,9 @@
           <li><a href="#certifications">Courses &amp; certifications</a></li>
           <li><a href="#research">Research</a></li>
           <li><a href="#projects">Selected projects</a></li>
+          <li><a href="#structures">PDB structures</a></li>
           <li><a href="#publications">Publications</a></li>
+          <li><a href="#tools">Tools</a></li>
           <li><a href="#blog">Blog</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -477,11 +556,14 @@
     </div>
 
     <div class="side-meta">
-      <p><strong>Affiliation</strong><br>
-         Novo Nordisk Foundation Center for Protein Research<br>
+      <p><strong>Most recent position</strong><br>
+         Postdoctoral Researcher (2024–2026)<br>
+         Novo Nordisk Foundation Center for Protein Research,
          University of Copenhagen</p>
       <p><strong>Interests</strong><br>
          Structural biology · Bacterial defense systems · Drug design · Enzyme mechanisms</p>
+      <p><strong>Languages</strong><br>
+         English · Spanish (professional) · Marathi &amp; Hindi (native)</p>
     </div>
 
     <div class="side-links">
@@ -489,7 +571,7 @@
       <a href="mailto:anmolsadhav11@gmail.com">Gmail</a>
       <a href="https://scholar.google.com/citations?user=ubgH720AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
       <a href="https://github.com/anmol-adhav" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/anmol-adhav-phd-25335582/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/anmoladhav" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://twitter.com/anmoladhav" target="_blank" rel="noopener noreferrer">X</a>
     </div>
       </aside>
@@ -502,8 +584,8 @@
         <h1>About &amp; journey</h1>
         <p class="subtitle">
           Structural biologist working at the intersection of bacterial defense systems, viral proteins, and
-          structure‑based drug design. Currently a postdoctoral researcher at the Novo Nordisk Foundation Center
-          for Protein Research in Copenhagen.
+          structure‑based drug design. Most recently a postdoctoral researcher at the Novo Nordisk Foundation Center
+          for Protein Research in Copenhagen (2024–2026).
         </p>
 
         <div class="two-col">
@@ -527,22 +609,22 @@
 
             </p>
             <p>
-              Today, as a postdoctoral researcher in Copenhagen, my work focuses on bacterial defense systems and 
+              As a postdoctoral researcher in Copenhagen (2024–2026), my work focused on bacterial defense systems and
               related molecular machines. Recognizing the transformative potential of computational approaches, I 
               am actively expanding my skill set in AI/ML, machine learning, mathematics, and Python programming—tools 
               that are increasingly reshaping how we analyze structural data, predict protein behavior, and accelerate 
               discovery in drug design and synthetic biology. Across these stages—from Pune to Valencia to Copenhagen—the 
               common thread is a fascination with how proteins work at atomic detail and how that understanding can be translated into practical impact.
-              <p>
-                Beyond the lab, I find balance through travel, photography, reading, and motorcycle riding—pursuits that 
-                offer fresh perspectives and fuel the curiosity that drives my research.
-              </p>
+            </p>
+            <p>
+              Beyond the lab, I find balance through travel, photography, reading, and motorcycle riding—pursuits that
+              offer fresh perspectives and fuel the curiosity that drives my research.
             </p>
           </div>
           <div>
             <h3>Snapshot</h3>
             <ul>
-              <li>Postdoctoral Researcher, NNF‑CPR, University of Copenhagen</li>
+              <li>Postdoctoral Researcher, NNF‑CPR, University of Copenhagen (2024–2026)</li>
               <li>PhD in Biomedicine &amp; Biotechnology, University of Valencia</li>
               <li>Marie Skłodowska‑Curie Actions fellow (PhD)</li>
             </ul>
@@ -569,7 +651,8 @@
             <li><strong>Cryo-EM:</strong> Single-particle data processing, structure solution, model building, and data interpretation.</li>
             <li><strong>Structural Software:</strong> Proficient in crystallographic and cryo-EM suites including CryoSPARC, Relion, Phenix, CCP4i2, COOT, DIALS, and CCPEM.</li>
             <li><strong>Fragment Screening:</strong> Crystallographic fragment screening and hit identification using XChem workflows and PanDDA.</li>
-            <li><strong>Computational Drug Design:</strong> Structure-based drug design, protein-ligand analysis, and modeling using Molecular Operating Environment (MOE).</li>
+            <li><strong>Computational Drug Design:</strong> Structure-based drug design, protein-ligand analysis, and modeling using Molecular Operating Environment (MOE) and Schrödinger.</li>
+            <li><strong>Structure Prediction &amp; Docking:</strong> AlphaFold2/3, ColabFold, ESMFold and Boltz-2 for structure and complex prediction; HADDOCK for integrative docking.</li>
             </ul>
 
            <h3>Protein Biochemistry & Purification</h3>
@@ -580,14 +663,15 @@
 
            <h3>Biophysical & Biochemical Characterization</h3>
            <ul>
-            <li><strong>Interaction Analysis:</strong> Characterization of protein-protein, protein-DNA/RNA, and protein-small molecule interactions via ITC, SPR, BLI, MST, and DSF.</li>
+            <li><strong>Interaction Analysis:</strong> Characterization of protein-protein, protein-DNA/RNA, and protein-small molecule interactions via ITC, SPR, BLI, MST, DSF/nanoDSF, and fluorescence polarization.</li>
+            <li><strong>Assay Development:</strong> Biophysical screening pipelines with aggregation and artefact controls. See the interactive <a href="tools/index.html">MST and SPR fitting tools</a>.</li>
             <li><strong>Analytical Techniques:</strong> Protein analysis utilizing Mass Spectrometry, Mass Photometry, Circular Dichroism (CD) Spectroscopy, and EMSAs.</li>
            </ul>
 
            <h3>Microbiology & Programming</h3>
            <ul>
             <li><strong>Microbial Assays:</strong> Microbial genetics, growth monitoring, and bacteriophage-based assays.</li>
-            <li><strong>Data Analysis:</strong> Programming and data handling using Python, NumPy, and pandas.</li>
+            <li><strong>Data Analysis:</strong> Programming and data handling using Python, NumPy, and pandas; Python and Bash pipelines on HPC clusters.</li>
            </ul>
            </div>
       </section>
@@ -599,14 +683,14 @@
   <h3>Postdoctoral Researcher</h3>
   <p>
     <strong>Novo Nordisk Foundation Center for Protein Research, University of Copenhagen</strong><br>
-    Jun 2024 – Present · Copenhagen, Denmark
+    Jun 2024 – Jun 2026 · Copenhagen, Denmark
   </p>
   <ul>
-    <li>Lead structural and biochemical characterisation of novel nuclease-containing bacterial defence systems, identifying highly translatable biopharmaceutical targets.</li>
-    <li>Successfully identified the substrates for the defence systems using fluorescently labelled nucleotide substrates (DNA and RNA).</li>
-    <li>Execute end-to-end Cryo-EM workflows, from sample preparation to structure solution, across two independent, confidential discovery projects.</li>
-    <li>Design, optimise, and execute biochemical and phage susceptibility assays to validate structural findings and confirm in vitro functional mechanisms of novel targets.</li>
-    <li>Collaborate cross-functionally to align structural outputs with downstream project milestones in an international research environment.</li>
+    <li>Led structural and biochemical characterisation of novel nuclease-containing bacterial defence systems, identifying highly translatable biopharmaceutical targets.</li>
+    <li>Identified the substrates of the defence systems using fluorescently labelled nucleotide substrates (DNA and RNA).</li>
+    <li>Executed end-to-end Cryo-EM workflows, from sample preparation to structure solution, across two independent, confidential discovery projects.</li>
+    <li>Designed, optimised, and executed biochemical and phage susceptibility assays to validate structural findings and confirm in vitro functional mechanisms of novel targets.</li>
+    <li>Collaborated cross-functionally to align structural outputs with downstream project milestones in an international research environment.</li>
   </ul>
 
   <h3>Consortium Postdoctoral Researcher – PTI+ Global Health</h3>
@@ -758,18 +842,15 @@
 
           <article class="project">
             <h3>SARS‑CoV‑2 spike variants and functional impact</h3>
-            <div class="project-meta">Structural modeling · Virology collaboration . Structure activity relationship</div>
+            <div class="project-meta">Structural modeling · Virology collaboration · Structure–activity relationship</div>
             <p>
               Investigated how spike mutations influence stability, cleavage, and immune recognition, combining
               structural modeling with clinical and virological data from collaborators.
             </p>
             <p>
-              <a href="https://pubs.acs.org/doi/full/10.1021/acsomega.5c05175" target="_blank" rel="noopener noreferrer">
-                ACS omega article
-                 &nbsp;·&nbsp;
-              <a href="https://doi.org/10.1021/acsomega.5c10442" target="_blank" rel="noopener noreferrer">
-                ACS omega article 2
-              </a>
+              <a href="https://pubs.acs.org/doi/full/10.1021/acsomega.5c05175" target="_blank" rel="noopener noreferrer">ACS Omega article</a>
+              &nbsp;·&nbsp;
+              <a href="https://doi.org/10.1021/acsomega.5c10442" target="_blank" rel="noopener noreferrer">ACS Omega article 2</a>
             </p>
           </article>
 
@@ -777,7 +858,7 @@
             <h3>Bacterial defense modules and signaling systems</h3>
             <div class="project-meta">Crystallography · Biochemistry · Bacterial immunity</div>
             <p>
-              Ongoing work on bacterial defense systems and two‑component signaling pathways to map how bacteria
+              Work on bacterial defense systems and two‑component signaling pathways to map how bacteria
               sense and respond to phages and other stresses at the structural level.
             </p>
             <p>
@@ -793,10 +874,38 @@
               compounds and interpret SAR in collaboration with medicinal chemists.
             </p>
             <p>
-              <span class="muted">Project in progress · details and outputs coming soon </span>
+              <a href="https://producciocientifica.uv.es/documentos/685edc9690328c32b0f75329" target="_blank" rel="noopener noreferrer">PhD thesis</a>
+              &nbsp;·&nbsp;
+              <a href="#structures">Deposited structures</a>
+              &nbsp;·&nbsp;
+              <a href="#publications">Related publications</a>
             </p>
           </article>
         </div>
+      </section>
+
+      <!-- PDB STRUCTURES
+           To add a structure, append its PDB ID to data-ids below. Details are
+           fetched live from the RCSB PDB (assets/js/pdb.js). -->
+      <section id="structures">
+        <h2>PDB structures</h2>
+        <p class="muted">
+          Structures from my work deposited in the Protein Data Bank, grouped by publication. Details load live
+          from the RCSB PDB; click a thumbnail to explore the model in 3D.
+        </p>
+        <div id="pdb-structures" data-ids="5Z6H 5Z66 8OYQ 8OYZ 8OZ9 8P3N 8P3R 8P59 8PF2 8P9Y 8P99">
+          <p class="muted">Loading structures from the RCSB PDB…</p>
+        </div>
+        <noscript>
+          <p class="inline-links">
+            <a href="https://www.rcsb.org/structure/5Z6H">5Z6H</a> <a href="https://www.rcsb.org/structure/5Z66">5Z66</a>
+            <a href="https://www.rcsb.org/structure/8OYQ">8OYQ</a> <a href="https://www.rcsb.org/structure/8OYZ">8OYZ</a>
+            <a href="https://www.rcsb.org/structure/8OZ9">8OZ9</a> <a href="https://www.rcsb.org/structure/8P3N">8P3N</a>
+            <a href="https://www.rcsb.org/structure/8P3R">8P3R</a> <a href="https://www.rcsb.org/structure/8P59">8P59</a>
+            <a href="https://www.rcsb.org/structure/8PF2">8PF2</a> <a href="https://www.rcsb.org/structure/8P9Y">8P9Y</a>
+            <a href="https://www.rcsb.org/structure/8P99">8P99</a>
+          </p>
+        </noscript>
       </section>
 
       <!-- PUBLICATIONS (ORCID) -->
@@ -813,6 +922,30 @@
         </p>
       </section>
 
+      <!-- TOOLS -->
+      <section id="tools">
+        <h2>Tools</h2>
+        <p class="muted">
+          Interactive, browser-based teaching tools for the binding assays I use most. Simulate realistic data, break it
+          with common artefacts, and see which quality checks catch each problem, or fit your own data.
+        </p>
+        <div class="tool-cards">
+          <article class="project">
+            <div class="eyebrow">Microscale thermophoresis</div>
+            <h3><a href="tools/mst.html">MST fitting lab</a></h3>
+            <div class="project-meta">Kd with ligand depletion · Hill · S/N · titration regime</div>
+            <p>Fit dose–response curves, compare the Kd and Hill models, and see when a Kd is only an upper bound.</p>
+          </article>
+          <article class="project">
+            <div class="eyebrow">Surface plasmon resonance</div>
+            <h3><a href="tools/spr.html">SPR kinetics lab</a></h3>
+            <div class="project-meta">Global 1:1 &amp; mass-transport fits · steady state · artefacts</div>
+            <p>Simulate sensorgrams with mass transport, bulk shifts, heterogeneity or poor regeneration and watch the fitted rates drift.</p>
+          </article>
+        </div>
+        <p class="inline-links" style="margin-top:0.75rem;"><a href="tools/index.html">All tools →</a></p>
+      </section>
+
       <!-- BLOG -->
 <section id="blog">
   <h2>Blog</h2>
@@ -822,6 +955,26 @@
   </p>
 
   <div class="project-list">
+    <article class="project">
+      <div class="project-meta">December 2026 · Biophysics · Interactive</div>
+      <h3><a href="blog/spr-artefacts.html">Watching mass transport happen: an interactive guide to SPR artefacts</a></h3>
+      <p>
+        How mass transport, bulk and DMSO effects, heterogeneity, non-specific binding and poor regeneration distort SPR
+        kinetic fits, with a live simulator and the checks that catch each one.
+      </p>
+      <a href="blog/spr-artefacts.html">Read the post →</a>
+    </article>
+
+    <article class="project">
+      <div class="project-meta">December 2026 · Biophysics · Interactive</div>
+      <h3><a href="blog/mst-kd-upper-bound.html">When your MST Kd is only an upper bound</a></h3>
+      <p>
+        Ligand depletion, the titration regime and Hill coefficients in microscale thermophoresis, with a fitting lab you
+        can break yourself.
+      </p>
+      <a href="blog/mst-kd-upper-bound.html">Read the post →</a>
+    </article>
+
     <article class="project">
       <div class="project-meta">April 2026 · Tutorial · AI-assisted workflow</div>
       <h3>
@@ -837,6 +990,7 @@
       <a href="building-my-website-with-ai.html">Read the full post →</a>
     </article>
   </div>
+  <p class="inline-links" style="margin-top:0.75rem;"><a href="blog.html">All posts →</a></p>
 </section>
 
       <!-- CONTACT -->
@@ -846,17 +1000,29 @@
           <a href="mailto:anmolsadhav11@gmail.com">Gmail</a>
           <a href="https://scholar.google.com/citations?user=ubgH720AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
           <a href="https://github.com/anmol-adhav" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/anmol-adhav-phd-25335582/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/anmoladhav" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://twitter.com/anmoladhav" target="_blank" rel="noopener noreferrer">X</a>
         </p>
       </section>
     </main>
 
     <footer>
-      © 2026 Anmol Adhav · Academic Portfolio · Last updated 2026‑02
+      © 2026 Anmol Adhav · Academic Portfolio · Last updated 2026‑12
     </footer>
   </div>
 </div>
+
+<!-- 3D structure viewer (Mol*, loaded on demand by assets/js/pdb.js) -->
+<dialog id="mol-dialog" aria-labelledby="mol-title">
+  <div class="mol-head">
+    <strong id="mol-title">PDB</strong>
+    <a id="mol-rcsb" href="https://www.rcsb.org" target="_blank" rel="noopener noreferrer">Open on RCSB</a>
+    <button type="button" id="mol-close">Close</button>
+  </div>
+  <div id="mol-status">Loading…</div>
+  <div id="mol-viewer"></div>
+</dialog>
+<script src="assets/js/pdb.js"></script>
 
 <!-- ORCID publications loader -->
 <script>

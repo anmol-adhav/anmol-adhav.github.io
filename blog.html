@@ -1,47 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Your Name – Blog</title>
-  <link rel="stylesheet" href="css/styles.css"/>
-  <link rel="icon" href="assets/favicon.ico" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Anmol Adhav</title>
+  <meta name="description" content="Notes on structural biology, biophysics and research life by Anmol Adhav, including interactive guides to MST and SPR data analysis.">
+  <link rel="icon" type="image/png" href="assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>Blog</h1>
-      <nav>
-        <a href="index.html">Portfolio</a>
-        <a href="blog.html">Blog</a>
-        <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="tools/index.html">Tools</a>
+        <a href="blog.html" aria-current="page">Blog</a>
       </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
     </div>
   </header>
-  <main class="container">
-    <section>
-      <h2>Recent Posts</h2>
-      <ul class="blog-list">
-        <li>
-          <a href="#">How I Built My Portfolio Site</a>
-          <span class="post-date">Aug 28, 2025</span>
-        </li>
-        <li>
-          <a href="#">Welcome to my Blog!</a>
-          <span class="post-date">Aug 27, 2025</span>
-        </li>
-        <!-- Add more blog posts as needed -->
-      </ul>
-    </section>
-    <section>
-      <h2>About This Blog</h2>
-      <p>Write a short introduction about your blog here.</p>
-    </section>
-  </main>
-  <footer>
-    <div class="container">
-      &copy; 2025 Your Name
+
+  <main class="page-narrow">
+    <h1>Blog</h1>
+    <p class="lead">
+      Occasional notes on structural biology, biophysics and moving between countries and scientific environments.
+      Posts marked <em>interactive</em> embed live tools you can use in the browser.
+    </p>
+
+    <div class="card-grid" style="grid-template-columns:minmax(0,1fr)">
+      <article class="card">
+        <div class="meta">December 2026 · Biophysics · Interactive</div>
+        <h2><a href="blog/spr-artefacts.html">Watching mass transport happen: an interactive guide to SPR artefacts</a></h2>
+        <p>How mass transport, bulk and DMSO effects, heterogeneity, non-specific binding and poor regeneration distort
+          SPR kinetic fits, with a live simulator to reproduce each one and the checks that catch them.</p>
+        <a href="blog/spr-artefacts.html">Read the post →</a>
+      </article>
+
+      <article class="card">
+        <div class="meta">December 2026 · Biophysics · Interactive</div>
+        <h2><a href="blog/mst-kd-upper-bound.html">When your MST Kd is only an upper bound</a></h2>
+        <p>Ligand depletion, the titration regime, plateau coverage, signal-to-noise and Hill coefficients in
+          microscale thermophoresis, explained with a fitting lab you can break yourself.</p>
+        <a href="blog/mst-kd-upper-bound.html">Read the post →</a>
+      </article>
+
+      <article class="card">
+        <div class="meta">April 2026 · Tutorial · AI-assisted workflow</div>
+        <h2><a href="building-my-website-with-ai.html">How I built my personal academic website with AI</a></h2>
+        <p>A beginner-friendly walkthrough of building this portfolio from scratch with GitHub Pages, plain
+          HTML/CSS/JS and AI tools, from creating a GitHub account to ORCID integration and mobile responsiveness.</p>
+        <a href="building-my-website-with-ai.html">Read the post →</a>
+      </article>
     </div>
-  </footer>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="index.html">Portfolio</a> · <a href="tools/index.html">Tools</a></footer>
 </body>
 </html>

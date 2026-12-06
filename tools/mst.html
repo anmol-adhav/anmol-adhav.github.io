@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MST Fitting Lab | Anmol Adhav</title>
+  <meta name="description" content="Interactive microscale thermophoresis (MST) fitting lab: simulate dose-response curves, fit Kd with ligand depletion or the Hill equation, and check fit quality. Fit your own data in the browser.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Tools</a>
+        <a href="mst.html" aria-current="page">MST</a>
+        <a href="spr.html">SPR</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="breadcrumb"><a href="index.html">Tools</a> / MST fitting lab</div>
+    <h1>MST fitting lab</h1>
+    <p class="lead">
+      Move the sliders to change the true binding parameters and the experiment design. The page generates realistic
+      MST data, fits it live and grades the fit. Pick a scenario to see a common pitfall, or switch to
+      <em>Fit your own data</em> to analyse your own dose–response series.
+    </p>
+    <p class="muted">Background: <a href="../blog/mst-kd-upper-bound.html">When your MST Kd is only an upper bound</a></p>
+
+    <div id="mst-tool"></div>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="index.html">Tools</a></footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/plot.js"></script>
+  <script src="js/mst.js"></script>
+  <script>
+    BF.MST.mount(document.getElementById("mst-tool"), {
+      scenario: new URLSearchParams(location.search).get("scenario") || "clean",
+      tab: location.hash === "#fit" ? "fit" : "sim"
+    });
+  </script>
+</body>
+</html>

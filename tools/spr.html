@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPR Kinetics Lab | Anmol Adhav</title>
+  <meta name="description" content="Interactive surface plasmon resonance (SPR) kinetics lab: simulate sensorgrams with mass transport, bulk shifts, heterogeneity and other artefacts, fit 1:1 and transport models, and check fit quality. Fit your own sensorgrams in the browser.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Tools</a>
+        <a href="mst.html">MST</a>
+        <a href="spr.html" aria-current="page">SPR</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="breadcrumb"><a href="index.html">Tools</a> / SPR kinetics lab</div>
+    <h1>SPR kinetics lab</h1>
+    <p class="lead">
+      Set the true rate constants, the surface and the flow, then switch artefacts on and off. Sensorgrams are computed
+      from the rate equations (including mass transport), fitted globally, and graded. The scenarios cover the
+      artefacts that most often mislead a kinetic fit. Switch to <em>Fit your own data</em> to analyse your own sensorgrams.
+    </p>
+    <p class="muted">Background: <a href="../blog/spr-artefacts.html">Watching mass transport happen: an interactive guide to SPR artefacts</a></p>
+
+    <div id="spr-tool"></div>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="index.html">Tools</a></footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/plot.js"></script>
+  <script src="js/spr.js"></script>
+  <script>
+    BF.SPR.mount(document.getElementById("spr-tool"), {
+      scenario: new URLSearchParams(location.search).get("scenario") || "clean",
+      tab: location.hash === "#fit" ? "fit" : "sim"
+    });
+  </script>
+</body>
+</html>

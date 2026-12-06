@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When Your MST Kd Is an Upper Bound | Anmol Adhav</title>
+  <meta name="description" content="Ligand depletion, the titration regime and Hill coefficients in microscale thermophoresis (MST), explained with an interactive fitting lab you can run in the browser.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="../tools/index.html">Tools</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page-narrow article">
+    <div class="breadcrumb"><a href="../blog.html">Blog</a> / Biophysics</div>
+    <h1>When your MST Kd is only an upper bound</h1>
+    <p class="post-meta">December 2026 · Biophysics · Interactive · ~10 min read</p>
+
+    <p class="lead">
+      Microscale thermophoresis will give you a Kd with three significant figures for almost any sigmoidal curve.
+      Whether that number describes your molecules or your experimental design depends on a few things the fit
+      will not warn you about. This post walks through the most important one, ligand depletion, with a live
+      fitting lab you can break yourself.
+    </p>
+
+    <h2>What MST actually fits</h2>
+    <p>
+      In a standard MST experiment, a fluorescent molecule (the <em>target</em>) is held at a fixed concentration
+      [T] while the unlabelled ligand is titrated in a 16-point, two-fold dilution series. An infrared laser creates
+      a local temperature gradient, and the instrument reports the normalised fluorescence change,
+      F<sub>norm</sub> (in ‰), which differs between free and bound target. Plotting F<sub>norm</sub> against log
+      ligand concentration gives a dose–response curve. The fitted model converts that curve into a fraction bound,
+      and from it a Kd.
+    </p>
+    <p>
+      The tempting model is the simple hyperbola, fraction bound = [L]/(Kd + [L]). It assumes that the free ligand
+      concentration equals the total ligand you pipetted. That holds only when the target concentration is far
+      below Kd, so binding does not deplete the free ligand.
+    </p>
+
+    <h2>Ligand depletion and the quadratic model</h2>
+    <p>
+      When [T] is comparable to Kd, a significant fraction of the ligand is bound to target and the free ligand is
+      lower than the total. Solving the mass-action equations exactly, with total concentrations, gives the
+      "Kd model" used by MO.Affinity Analysis and most careful fitting software:
+    </p>
+    <div class="eq">
+      f<sub>bound</sub> = ( [T] + [L] + K<sub>d</sub> − √( ([T] + [L] + K<sub>d</sub>)² − 4[T][L] ) ) / 2[T]
+    </div>
+    <p>
+      Here [T] and [L] are the total concentrations, which are the numbers you actually know. Two consequences
+      follow directly from this equation:
+    </p>
+    <ul>
+      <li>At half saturation the <em>free</em> ligand equals Kd, but the <em>total</em> ligand is
+        K<sub>d</sub> + [T]/2. A simple hyperbola fitted to such data reads that midpoint as Kd, too weak by [T]/2.</li>
+      <li>When [T] is many times larger than Kd, almost every ligand molecule added is captured until the target
+        runs out. The curve becomes a sharp break near [L] ≈ [T], and its midpoint sits near [T]/2 <em>whatever the
+        true Kd is</em>.</li>
+    </ul>
+    <p>
+      The second case is the <strong>titration regime</strong>. The experiment has stopped measuring affinity and
+      started measuring stoichiometry. The fit still returns a Kd, but the data only constrain it from above.
+    </p>
+
+    <h2>Try it: a 1 nM binder measured with 100 nM target</h2>
+    <p>
+      The lab below opens on exactly that situation. The true Kd is 1 nM, the labelled target is at 100 nM (common
+      when the fluorophore is dim), and the overlaid <em>naive hyperbola</em> reports roughly 50 nM. The
+      depletion-corrected model does better, but look at its confidence interval and at the titration-regime check.
+      Then drag <strong>[Fluorescent target]</strong> down towards 1 nM and watch the true affinity reappear,
+      along with a confidence interval that actually means something.
+    </p>
+
+    <div class="embed">
+      <div id="mst-embed"></div>
+      <p class="embed-caption">Live fitting lab. Use the scenario chips to explore other pitfalls, or switch to <em>Fit your own data</em>. <a href="../tools/mst.html?scenario=titration">Open full screen</a>.</p>
+    </div>
+
+    <h2>What to do about it</h2>
+    <p>
+      Keep [T] as far below the expected Kd as your fluorescence signal allows. If your expected Kd is in the low
+      nanomolar range and the label is too dim to work below 50–100 nM, the fit can tell you only that the
+      Kd is tighter than some limit. Report it that way: <em>Kd &lt; x nM</em>, where x is the upper confidence
+      limit, rather than as a precise value. A brighter dye, a higher-sensitivity detector setting, or a different
+      technique for the tightest binders (a competition format, or SPR kinetics) are the usual ways out.
+    </p>
+    <p>
+      The same equation also explains a quieter bias. In hit-to-lead work, if [T] stays fixed while compounds
+      improve, the measured Kd values compress towards [T]/2 as affinity increases. Ranking compounds then
+      flattens exactly where you most need resolution.
+    </p>
+
+    <h2>Three more things the curve can't tell you</h2>
+    <h3>Whether you reached the bound plateau</h3>
+    <p>
+      If solubility caps the titration below Kd, the bound baseline is never observed and the fit must extrapolate
+      it. Kd and the bound-state F<sub>norm</sub> then trade off against each other, and the confidence interval
+      explodes even though the curve looks smooth. The <em>Weak binder</em> scenario shows this; the coverage check
+      reports what fraction of the target is bound at your highest concentration.
+    </p>
+    <h3>Whether the signal is above the noise</h3>
+    <p>
+      NanoTemper's rule of thumb is a signal-to-noise ratio (response amplitude over noise) above about 5 to be
+      usable and above 12 to be excellent. Below that, one noisy capillary can move the Kd. The <em>Low
+      signal-to-noise</em> scenario looks convincingly sigmoidal and still fails.
+    </p>
+    <h3>What a Hill coefficient means</h3>
+    <p>
+      Fitting a Hill equation to MST data is easy, and a steep curve with n ≈ 2 is tempting to report as
+      cooperativity. The <em>Aggregation</em> scenario generates a plain 1:1 binder whose compound aggregates above
+      100 µM, and the Hill model wins the AICc comparison with n ≈ 2. Steep curves also come from
+      fitting depletion-affected data with the wrong model, and shallow ones (n &lt; 1) from heterogeneous sites or a
+      partly inactive target. A Hill coefficient from MST is a prompt to run an orthogonal experiment, not a result.
+    </p>
+    <p>
+      Finally, check the <strong>initial fluorescence</strong> of every capillary. If the ligand changes it by more
+      than ~10–20%, the MST signal may be dominated by quenching, adsorption or aggregation. An SD test (denaturing the
+      samples) tells you whether the change is binding-specific, in which case the fluorescence change itself
+      becomes the readout.
+    </p>
+
+    <h2>A short checklist</h2>
+    <ul>
+      <li>Target concentration below the expected Kd, ideally well below. If not, report Kd as an upper bound.</li>
+      <li>A dilution series that defines both plateaus: lowest point mostly unbound, highest mostly bound.</li>
+      <li>Signal-to-noise above ~5, preferably above 12.</li>
+      <li>Residuals scattered randomly around zero, not snaking above and below the curve.</li>
+      <li>Initial fluorescence constant across the series, or an SD test if it is not.</li>
+      <li>Hill coefficients treated as a hypothesis to test orthogonally, never as proof of cooperativity.</li>
+      <li>Kd reported from at least three independent measurements, with its confidence interval.</li>
+    </ul>
+
+    <p class="muted" style="margin-top:2rem">
+      The fitting lab is a teaching tool. Its fits are ordinary least squares, checked against SciPy, but your
+      instrument's analysis software remains the reference for publication. Related:
+      <a href="spr-artefacts.html">an interactive guide to SPR artefacts</a> ·
+      <a href="../tools/index.html">all tools</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="../blog.html">Blog</a></footer>
+
+  <script src="../tools/js/core.js"></script>
+  <script src="../tools/js/plot.js"></script>
+  <script src="../tools/js/mst.js"></script>
+  <script>BF.MST.mount(document.getElementById("mst-embed"), { scenario: "titration" });</script>
+</body>
+</html>
