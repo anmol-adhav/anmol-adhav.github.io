@@ -1142,12 +1142,13 @@
     const html = document.documentElement;
     const isDark = html.getAttribute("data-theme") === "dark";
     html.setAttribute("data-theme", isDark ? "light" : "dark");
-    localStorage.setItem("theme", isDark ? "light" : "dark");
+    try { localStorage.setItem("theme", isDark ? "light" : "dark"); } catch (e) { /* storage blocked */ }
     document.querySelector(".theme-toggle").textContent = isDark ? "🌙" : "☀️";
   }
 
   (function () {
-    const saved = localStorage.getItem("theme");
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const theme = saved || (prefersDark ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
