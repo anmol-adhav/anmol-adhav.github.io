@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thermal Shift Lab | Anmol Adhav</title>
+  <meta name="description" content="Interactive thermal shift assay lab: compare dye-based DSF (Thermofluor) and nanoDSF, see how ligands shift the melting temperature, and why ΔTm ranks hits but not affinities.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Tools</a>
+        <a href="mst.html">MST</a>
+        <a href="spr.html">SPR</a>
+        <a href="pandda.html">Fragments</a>
+        <a href="tsa.html" aria-current="page">Thermal shift</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="breadcrumb"><a href="index.html">Tools</a> / Thermal shift lab</div>
+    <h1>Thermal shift lab</h1>
+    <p class="lead">
+      Heat a protein and it unfolds at its melting temperature, Tm. A bound ligand usually raises Tm, and the shift
+      (ΔTm) is a fast, cheap way to find and rank hits. Switch between dye-based DSF and nanoDSF to see the same
+      transition read two ways, add a ligand, and watch why ΔTm tracks binding but is not the same as affinity.
+    </p>
+    <p class="muted">Background: <a href="../blog/thermal-shift-nanodsf.html">Two ways to melt a protein: dye DSF and nanoDSF</a></p>
+
+    <div id="tsa-tool"></div>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="index.html">Tools</a></footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/plot.js"></script>
+  <script src="js/tsa.js"></script>
+  <script>
+    BF.TSA.mount(document.getElementById("tsa-tool"), {
+      scenario: new URLSearchParams(location.search).get("scenario") || "clean",
+      tab: location.hash === "#fit" ? "fit" : "sim"
+    });
+  </script>
+</body>
+</html>

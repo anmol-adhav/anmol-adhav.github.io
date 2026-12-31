@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two Ways to Melt a Protein | Anmol Adhav</title>
+  <meta name="description" content="Dye-based thermal shift (DSF/Thermofluor) in a qPCR machine versus nanoDSF with intrinsic tryptophan fluorescence: how each works, why the readout is the same, and why ΔTm ranks hits but not affinities. With an interactive melting-curve simulator.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="../tools/index.html">Tools</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page-narrow article">
+    <div class="breadcrumb"><a href="../blog.html">Blog</a> / Biophysics</div>
+    <h1>Two ways to melt a protein: dye DSF and nanoDSF</h1>
+    <p class="post-meta">December 2026 · Biophysics · Interactive · ~10 min read</p>
+
+    <p class="lead">
+      Heat a protein slowly and, at some temperature, it unfolds. The midpoint of that transition, the melting
+      temperature Tm, is one of the most useful numbers in a biophysics lab: it reports stability, it tells you whether
+      a buffer or a ligand helps, and a shift in it (ΔTm) is a cheap way to screen for binders. Two techniques dominate,
+      and although they detect unfolding by completely different physics, they give you essentially the same readout.
+    </p>
+
+    <h2>The same event, seen two ways</h2>
+    <p>
+      A folded protein buries its hydrophobic residues in a tightly packed core; aromatic side chains, especially
+      tryptophans, sit in that apolar interior. When the protein unfolds, that core is exposed to water. Both methods
+      below are really detecting the same thing, the hydrophobic interior going from buried to solvent-exposed, just
+      through different observables.
+    </p>
+
+    <h3>Dye-based DSF (Thermofluor), in a qPCR machine</h3>
+    <p>
+      The classic thermal shift assay needs no special instrument: a real-time (qPCR) machine already ramps temperature
+      and reads fluorescence from a 96- or 384-well plate. You add an environmentally sensitive dye, usually
+      <strong>SYPRO&nbsp;Orange</strong>. In water the dye is quenched and barely fluoresces. As the protein unfolds
+      and exposes its hydrophobic core, the dye partitions onto those newly exposed apolar patches and lights up. So
+      fluorescence starts low, rises sharply through the transition, and then falls again at the highest temperatures
+      as the dye dissociates and the aggregating protein drops out. You fit the rising edge; Tm is its inflection
+      point. It is cheap, parallel and needs very little protein, but the dye can bind hydrophobic ligands or
+      detergents and report nonsense, so it is awkward for membrane proteins and for some fragment libraries.
+    </p>
+
+    <h3>nanoDSF, reading intrinsic tryptophan fluorescence</h3>
+    <p>
+      nanoDSF (nano differential scanning fluorimetry) is label-free. It uses the protein's own
+      <strong>tryptophan</strong> (and, more weakly, tyrosine) fluorescence. A tryptophan's emission depends on how
+      polar its surroundings are: buried in the apolar core it emits around 330&nbsp;nm (blue-shifted); exposed to
+      water it shifts toward 350&nbsp;nm (red-shifted). The instrument measures emission at both wavelengths
+      continuously and reports the <strong>ratio F350/F330</strong>, which changes as the Trp residues move from buried
+      to exposed. No dye is added, the sample sits in a microlitre-scale capillary, it works in detergent, and the same
+      optics usually measure light scattering so you also get an aggregation onset temperature. The cost is that you
+      need tryptophans in or near the part of the protein that unfolds; a Trp-poor protein gives a weak signal.
+    </p>
+
+    <div class="callout">
+      <strong>Different methods, the same readout.</strong> One adds a dye that binds exposed hydrophobic surface; the
+      other watches the polarity around buried tryptophans. But both trace out the same sigmoidal unfolding transition,
+      both give a Tm from its midpoint, and both report binding as a ΔTm. In the simulator below, switch between the two
+      readouts: the curve shape changes, the fitted Tm does not.
+    </div>
+
+    <h2>Try it</h2>
+    <p>
+      The lab opens on a dye DSF melt: low baseline, a rise through Tm&nbsp;=&nbsp;52&nbsp;°C, and the characteristic
+      drop past the peak. Switch the detection method to nanoDSF and the same protein gives a clean F350/F330 ratio
+      climbing through the <em>same</em> Tm, with no post-peak drop. Then add a ligand and watch the whole curve move to
+      higher temperature.
+    </p>
+
+    <div class="embed">
+      <div id="tsa-embed"></div>
+      <p class="embed-caption">Live melting-curve simulator. Scenario chips cover the common cases; <em>Fit your own data</em> takes a plate of curves. <a href="../tools/tsa.html">Open full screen</a>.</p>
+    </div>
+
+    <h2>ΔTm finds hits, but does not rank affinities</h2>
+    <p>
+      A ligand that binds the folded protein makes it harder to unfold, so Tm goes up. That makes ΔTm an excellent,
+      cheap <em>hit filter</em>: a reproducible, concentration-dependent positive shift is good evidence of specific
+      binding. The temptation is to go one step further and rank compounds by ΔTm, treating a bigger shift as a tighter
+      binder. That step is where thermal shift quietly misleads.
+    </p>
+    <p>
+      The reason is temperature. The assay measures stabilisation <em>at the melting temperature</em>, often 50–70&nbsp;°C,
+      not at the 25&nbsp;°C where you care about affinity. Binding is itself temperature-dependent: through the van 't
+      Hoff relation, a strongly exothermic interaction (large negative binding enthalpy ΔH<sub>b</sub>) weakens as it
+      heats up. So a compound that is tight at room temperature but enthalpy-driven can have largely let go by the time
+      the protein melts, giving a modest ΔTm, while a more weakly binding but enthalpy-neutral compound holds on and
+      shifts Tm further. In the simulator's <em>Enthalpy fools ΔTm</em> scenario, the tighter 25&nbsp;°C binder gives
+      the <em>smaller</em> shift. Hold Kd fixed and slide ΔH<sub>b</sub>: ΔTm moves with no change in affinity at all.
+    </p>
+    <p>
+      So treat ΔTm as a rank-ordered triage, not a Kd. Confirm and quantify real affinities with an isothermal method
+      at the temperature you care about, such as <a href="mst-kd-upper-bound.html">MST</a>,
+      <a href="spr-artefacts.html">SPR</a>, or ITC.
+    </p>
+
+    <h2>Reading a melt without fooling yourself</h2>
+    <ul>
+      <li><strong>Capture both baselines.</strong> You need flat regions before and after the transition to define the
+        midpoint. If the melt runs off the top of the scan (a very stable protein), Tm is only a lower bound. Widen the
+        range.</li>
+      <li><strong>Watch for aggregation.</strong> If the protein aggregates before it finishes unfolding, the melt is
+        irreversible and Tm becomes an apparent value that depends on scan rate. nanoDSF's scattering channel flags this
+        directly; in a dye assay it shows up as a messy or climbing high-temperature signal.</li>
+      <li><strong>Two transitions mean two events.</strong> A multidomain protein can melt in steps. A single-Tm fit
+        then reports a weighted average that means little. Look at the first-derivative plot: one clean peak is what you
+        want.</li>
+      <li><strong>Mind the method's blind spots.</strong> A dye assay can be dominated by a hydrophobic compound or
+        detergent rather than the protein; a Trp-poor protein gives little nanoDSF signal. When one method gives a
+        strange curve, the other is often the quickest cross-check.</li>
+      <li><strong>Fit the right part.</strong> For dye DSF, fit only the rising edge; the post-peak decline is the dye
+        leaving, not part of the unfolding transition.</li>
+    </ul>
+
+    <h2>How the simulation works</h2>
+    <p>
+      The melt is a two-state transition (folded ⇌ unfolded) with the free energy of unfolding following the
+      Gibbs–Helmholtz equation; the fraction unfolded at each temperature sets the signal. A ligand stabilises the
+      folded state in proportion to how much is bound, and its Kd is carried across temperature by the van 't Hoff
+      equation, which is what makes ΔTm depend on binding enthalpy. The dye and nanoDSF readouts apply different
+      baselines and curve shapes to the <em>same</em> underlying transition, which is why the fitted Tm is identical.
+      Curves are fitted back with a two-state Boltzmann model, checked against SciPy. Real proteins can unfold in
+      several steps and irreversibly; this is a teaching tool, not a substitute for your instrument's analysis.
+    </p>
+
+    <p class="muted" style="margin-top:2rem">
+      Related: <a href="mst-kd-upper-bound.html">when your MST Kd is only an upper bound</a> ·
+      <a href="spr-artefacts.html">an interactive guide to SPR artefacts</a> ·
+      <a href="pandda-fragment-occupancy.html">finding a fragment at 25% occupancy</a> ·
+      <a href="../tools/index.html">all tools</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="../blog.html">Blog</a></footer>
+
+  <script src="../tools/js/core.js"></script>
+  <script src="../tools/js/plot.js"></script>
+  <script src="../tools/js/tsa.js"></script>
+  <script>BF.TSA.mount(document.getElementById("tsa-embed"), { scenario: "clean" });</script>
+</body>
+</html>
