@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cryo-EM Lab | Anmol Adhav</title>
+  <meta name="description" content="Interactive cryo-EM lab: particle averaging and signal from noise, Fourier shell correlation and resolution, the contrast transfer function and Thon rings, and preferred-orientation artefacts.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Tools</a>
+        <a href="mst.html">MST</a>
+        <a href="spr.html">SPR</a>
+        <a href="itc.html">ITC</a>
+        <a href="pandda.html">Fragments</a>
+        <a href="tsa.html">Thermal shift</a>
+        <a href="cryoem.html" aria-current="page">Cryo-EM</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="breadcrumb"><a href="index.html">Tools</a> / Cryo-EM lab</div>
+    <h1>Cryo-EM lab</h1>
+    <p class="lead">
+      Four linked pieces of single-particle cryo-EM, each interactive: how averaging pulls a structure out of noise,
+      how Fourier shell correlation measures resolution (and how it can lie), how the contrast transfer function shapes
+      every image, and how preferred orientation smears a map. All in 2D, but the ideas are the real ones.
+    </p>
+
+    <div id="cryoem-tool"></div>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="index.html">Tools</a></footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/plot.js"></script>
+  <script src="js/cryoem.js"></script>
+  <script>
+    BF.CryoEM.mount(document.getElementById("cryoem-tool"), {
+      module: new URLSearchParams(location.search).get("module") || "average"
+    });
+  </script>
+</body>
+</html>

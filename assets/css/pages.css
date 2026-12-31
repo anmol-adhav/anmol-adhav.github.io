@@ -531,3 +531,12 @@ details.data-table summary { cursor: pointer; font-size: 0.85rem; color: var(--a
   .embed { margin: 1.2rem -0.25rem; padding: 0.3rem; }
   .panel { padding: 0.7rem; }
 }
+
+/* Cryo-EM lab */
+.em-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; margin-top: 0.4rem; }
+.em-fig { margin: 0; }
+.em-fig figcaption { font-size: 0.82rem; margin-bottom: 0.3rem; line-height: 1.25; }
+.em-fig figcaption strong { display: block; font-size: 0.86rem; }
+.em-fig figcaption span { color: var(--text-muted); font-size: 0.74rem; }
+.em-canvas { display: block; width: 100%; aspect-ratio: 1 / 1; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+@media (max-width: 640px) { .em-grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
