@@ -52,8 +52,8 @@
       note: "Solubility or cost caps the titration below Km, so the curve barely bends. Vmax and Km become correlated and poorly defined — the fit extrapolates a plateau it never saw. Extend [S] above Km, or report kcat/Km (the low-[S] slope), which is still defined." },
     { id: "lbtrap", name: "Lineweaver–Burk distorts the fit", set: { noise: 6, plot: "lb" },
       note: "The double-reciprocal plot turns constant measurement noise into huge scatter at low [S] (large 1/S, large 1/v) and squashes the high-[S] points near the origin. A straight-line fit is then dominated by the least reliable data, biasing Vmax and Km. Compare the Lineweaver–Burk numbers with the non-linear fit." },
-    { id: "subinhib", name: "Substrate inhibition (trehalase)", set: { sub: true, Kis: 150, Km: 40, top: 500, npts: 16 },
-      note: "Some enzymes are slowed by excess substrate — trehalase is a classic example. The velocity rises, peaks, then falls, so a plain Michaelis–Menten fit underestimates Vmax and misreads Km. The substrate-inhibition model, v = Vmax·S/(Km + S + S²/Ksi), captures the turnover." }
+    { id: "subinhib", name: "Substrate inhibition", set: { sub: true, Kis: 150, Km: 40, top: 500, npts: 16 },
+      note: "Some enzymes are slowed by excess substrate: the velocity rises, peaks, then falls. A plain Michaelis–Menten fit then underestimates Vmax and misreads Km, while the substrate-inhibition model, v = Vmax·S/(Km + S + S²/Ksi), captures the turnover. To characterise it you must sample the rising phase, below the peak at √(Km·Ksi)." }
   ];
 
   function moduleMM(root) {
