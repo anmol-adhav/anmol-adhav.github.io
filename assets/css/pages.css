@@ -243,6 +243,7 @@ footer.site-footer {
 .tool { margin-top: 1rem; }
 .tool-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
   border-bottom: 1px solid var(--border);
   margin-bottom: 1rem;
