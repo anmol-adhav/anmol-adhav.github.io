@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding a Fragment at 25% Occupancy | Anmol Adhav</title>
+  <meta name="description" content="Why most fragment hits are invisible in a conventional electron density map, and how PanDDA's background-subtracted event maps recover them, explained with an interactive density simulator.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="../tools/index.html">Tools</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page-narrow article">
+    <div class="breadcrumb"><a href="../blog.html">Blog</a> / Structural biology</div>
+    <h1>Finding a fragment at 25% occupancy</h1>
+    <p class="post-meta">December 2026 · Structural biology · Interactive · ~11 min read</p>
+
+    <p class="lead">
+      In a fragment screen you soak hundreds of crystals with small, weak-binding compounds and look for the few that
+      stick. The catch is that a fragment often binds in only a fraction of the unit cells, and at that occupancy it is
+      invisible in an ordinary electron density map. This is the problem PanDDA was built to solve. The simulator below
+      lets you watch it happen.
+    </p>
+
+    <h2>Why occupancy is the whole game</h2>
+    <p>
+      A crystallographic map is an average over every copy of the molecule in the crystal. If a fragment occupies the
+      binding site in only a quarter of them, the map shows a quarter of the fragment's density, added on top of
+      whatever filled the pocket in the other three quarters, usually ordered water and a side chain in its resting
+      position. The fragment's weak contribution sits buried under the strong, unchanged background.
+    </p>
+    <p>
+      Lowering the contour level does not rescue it: the noise rises just as fast as the signal you are trying to
+      reach. During my PhD I ran a fragment campaign against the histidine kinase CheA, soaking on the order of
+      800 crystals. Most of the real hits looked like nothing at all in the conventional maps. The ones we could act on
+      came from a different kind of map.
+    </p>
+
+    <h2>PanDDA's idea: subtract the ground state</h2>
+    <p>
+      <a href="https://www.nature.com/articles/ncomms15123" target="_blank" rel="noopener noreferrer">PanDDA</a>
+      (Pan-Dataset Density Analysis, Pearce et al., 2017) starts from a simple observation: you usually collect many
+      datasets from crystals of the same protein, most of which have nothing bound. Average those apo datasets and you
+      get an accurate picture of the <em>ground state</em>, the pocket as it looks with no fragment. More than that,
+      the spread across those datasets tells you how much the density at each point normally varies.
+    </p>
+    <p>Two maps follow from that:</p>
+    <ul>
+      <li>The <strong>Z-map</strong> is the observed density minus the ground-state mean, divided by the normal
+        variation at each point. It answers "where does this crystal differ from an apo one, by more than the usual
+        noise?" A fragment that is invisible in the raw map shows up here as a cluster of high Z.</li>
+      <li>The <strong>event map</strong> rescales the density to what it would look like if the pocket were
+        <em>fully</em> occupied, by subtracting the ground state in the right proportion:
+        <span class="eq" style="display:inline-block;padding:0.2rem 0.5rem">ρ<sub>event</sub> = (ρ<sub>obs</sub> − BDC·ρ<sub>ground</sub>) / (1 − BDC)</span>.
+        BDC is the "background density correction": 1 − BDC is roughly the fragment's occupancy.</li>
+    </ul>
+
+    <h2>Try it</h2>
+    <p>
+      The lab below shows the same simulated pocket three ways. The default is a fragment, a 4-chlorobenzamide, bound
+      at 25% occupancy at 1.6 Å. The conventional map shows the unbound pocket, with water crosses where the fragment
+      should be; the ligand model drawn over it hangs in empty density. The Z-map flags a clear event. The event map
+      subtracts the ground state and the chlorobenzamide appears, along with the negative (purple) regions where the
+      displaced waters and the side chain used to be.
+    </p>
+    <p>
+      Drag <strong>Fragment occupancy</strong> down toward 10%: the Z-map keeps finding the event well after the
+      conventional map has given up. Then open the scenarios, especially <em>Too few apo datasets</em>, which shows the
+      failure mode that matters most in practice.
+    </p>
+
+    <div class="embed">
+      <div id="pandda-embed"></div>
+      <p class="embed-caption">Live simulator. Use the scenario chips, or the sliders, to explore. <a href="../tools/pandda.html">Open full screen</a>.</p>
+    </div>
+
+    <h2>What the maps can and can't tell you</h2>
+    <h3>The event map is not free</h3>
+    <p>
+      The 1/(1 − BDC) scaling that brings the fragment up to full contrast multiplies the noise by the same factor. At
+      25% occupancy that is a modest ~1.4×; at 10% it is closer to 10×. The event map is where you build the ligand,
+      but the lower the occupancy, the noisier it is, and the more the modelling leans on chemical sense rather than
+      density alone. The simulator reports this amplification for each setting.
+    </p>
+    <h3>Background correction is only an estimate</h3>
+    <p>
+      1 − BDC is a rough occupancy, not a measurement. In the <em>Over-subtracted background</em> scenario the
+      correction is set too aggressively: the fragment still appears, but negative holes open where the pocket waters
+      were, and the whole map is noisier. Push it the other way, in manual mode, and the displaced waters survive as
+      ghost density overlapping the ligand, easy to mistake for part of it. The right correction cancels the ground
+      state without digging holes.
+    </p>
+    <h3>You need enough ground-state datasets</h3>
+    <p>
+      The Z-map divides by the variation estimated from the apo datasets. With only a handful, that estimate is itself
+      noisy, and wherever it comes out too small, ordinary fluctuations score as events. The <em>Too few apo
+      datasets</em> scenario fills the whole protein with spurious Z-map peaks. This is why PanDDA wants tens of
+      ground-state datasets, and why high-throughput fragment screening and PanDDA grew up together: the method needs
+      the datasets that the screening format happens to produce.
+    </p>
+    <h3>Resolution still limits the pose</h3>
+    <p>
+      Background subtraction recovers contrast, not resolution. At 3 Å (the <em>Low resolution</em> scenario) the
+      event is still detected, but the ring and its substituents merge into one blob; which way round the amide points
+      is anyone's guess. An event map tells you a fragment is there and roughly where. The binding pose still needs the
+      resolution to support it.
+    </p>
+
+    <h2>How the simulation works</h2>
+    <p>
+      This is a 2D teaching model, not a crystallographic engine. A slice through a pocket is built from idealised
+      atoms; the density is a Fourier synthesis truncated at the chosen resolution, with added noise. The crystal is
+      modelled as a linear mixture of a ground state (pocket waters, side chain pointing in) and a bound state
+      (fragment, side chain swung out) at the occupancy you set. The ground-state mean, the Z-map, and the
+      correlation-based background correction are then computed exactly as the definitions above prescribe. Real PanDDA
+      works in 3D, aligns datasets in real space, and models the variability voxel by voxel, but the arithmetic of
+      mixtures and background subtraction, the part that decides whether you see your fragment, is the same.
+    </p>
+
+    <p class="muted" style="margin-top:2rem">
+      Teaching tool, not a replacement for PanDDA or your refinement software. Further reading: Pearce et al.,
+      <a href="https://www.nature.com/articles/ncomms15123" target="_blank" rel="noopener noreferrer">“A multi-crystal
+      method for extracting obscured crystallographic states”</a>, <em>Nat. Commun.</em> 2017. Related:
+      <a href="mst-kd-upper-bound.html">when your MST Kd is only an upper bound</a> ·
+      <a href="../tools/index.html">all tools</a> · <a href="../index.html#structures">my deposited structures</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="../blog.html">Blog</a></footer>
+
+  <script src="../tools/js/core.js"></script>
+  <script src="../tools/js/pandda.js"></script>
+  <script>BF.PanDDA.mount(document.getElementById("pandda-embed"), { scenario: "typical" });</script>
+</body>
+</html>

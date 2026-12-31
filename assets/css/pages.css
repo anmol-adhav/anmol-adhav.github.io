@@ -16,6 +16,7 @@
   --viz-1: #257de0;
   --viz-2: #f47230;
   --viz-3: #00b894;
+  --viz-7: #6a4ce2;
   --viz-ink: #374151;
   --viz-text-2: #666666;
   --viz-grid: #e7e7e7;
@@ -48,6 +49,7 @@
   --viz-1: #338ced;
   --viz-2: #e76624;
   --viz-3: #00a888;
+  --viz-7: #9887ef;
   --viz-ink: #e2e8f0;
   --viz-text-2: #9caab9;
   --viz-grid: #2c3a4f;
@@ -480,6 +482,42 @@ details.data-table summary { cursor: pointer; font-size: 0.85rem; color: var(--a
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 1rem;
+}
+
+/* Fragment density lab: three maps side by side */
+.pandda-maps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+.pandda-fig { margin: 0; }
+.pandda-fig figcaption { font-size: 0.82rem; margin-bottom: 0.3rem; line-height: 1.3; }
+.pandda-fig figcaption strong { display: block; font-size: 0.88rem; }
+.pandda-fig figcaption span { color: var(--text-muted); font-size: 0.76rem; }
+.pandda-canvas-wrap { position: relative; }
+.pandda-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: crosshair;
+}
+.pandda-readout {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.05rem 0.4rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .pandda-maps { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 900px) {

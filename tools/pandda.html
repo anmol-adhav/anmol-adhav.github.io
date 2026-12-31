@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fragment Density Lab | Anmol Adhav</title>
+  <meta name="description" content="Interactive fragment density lab: see why a partially occupied fragment is invisible in a conventional electron density map, and how PanDDA's Z-map and event map recover it.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Tools</a>
+        <a href="mst.html">MST</a>
+        <a href="spr.html">SPR</a>
+        <a href="pandda.html" aria-current="page">Fragments</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="breadcrumb"><a href="index.html">Tools</a> / Fragment density lab</div>
+    <h1>Fragment density lab</h1>
+    <p class="lead">
+      A fragment soaked into a crystal often binds in only a fraction of the unit cells. Set the occupancy, resolution
+      and noise, and compare what a conventional electron density map shows with PanDDA's Z-map and event map, which
+      subtract the unbound ground state learned from many apo datasets.
+    </p>
+    <p class="muted">Background: <a href="../blog/pandda-fragment-occupancy.html">Finding a fragment at 25% occupancy</a></p>
+
+    <div id="pandda-tool"></div>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="index.html">Tools</a></footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/pandda.js"></script>
+  <script>
+    BF.PanDDA.mount(document.getElementById("pandda-tool"), {
+      scenario: new URLSearchParams(location.search).get("scenario") || "typical"
+    });
+  </script>
+</body>
+</html>

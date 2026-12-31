@@ -18,6 +18,7 @@
         <a href="index.html" aria-current="page">Tools</a>
         <a href="mst.html">MST</a>
         <a href="spr.html">SPR</a>
+        <a href="pandda.html">Fragments</a>
         <a href="../blog.html">Blog</a>
       </nav>
       <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
@@ -60,10 +61,27 @@
           <a href="spr.html?scenario=slowoff">slow off-rate</a> ·
           <a href="spr.html#fit">fit your own data</a></p>
       </article>
+
+      <article class="card">
+        <div class="eyebrow">Crystallography</div>
+        <h2><a href="pandda.html">Fragment density lab</a></h2>
+        <p class="meta">Occupancy · conventional vs PanDDA Z-map and event map</p>
+        <p>See why a partially occupied fragment is invisible in a conventional electron density map, and how PanDDA's
+          background-subtracted maps recover it, with the failure modes that matter in a real screen.</p>
+        <p class="muted">Scenarios:
+          <a href="pandda.html?scenario=weak">10% occupancy</a> ·
+          <a href="pandda.html?scenario=fewapo">too few apo datasets</a> ·
+          <a href="pandda.html?scenario=overcorrect">over-subtraction</a> ·
+          <a href="pandda.html?scenario=lowres">low resolution</a></p>
+      </article>
     </div>
 
     <h2 style="margin-top:2.2rem;font-size:1.2rem">Background reading</h2>
     <div class="card-grid">
+      <article class="card">
+        <h3><a href="../blog/pandda-fragment-occupancy.html">Finding a fragment at 25% occupancy</a></h3>
+        <p class="meta">Why low-occupancy fragments hide in conventional maps, and how PanDDA event maps recover them.</p>
+      </article>
       <article class="card">
         <h3><a href="../blog/mst-kd-upper-bound.html">When your MST Kd is only an upper bound</a></h3>
         <p class="meta">Ligand depletion, the titration regime, and what a Hill coefficient can and cannot tell you.</p>
