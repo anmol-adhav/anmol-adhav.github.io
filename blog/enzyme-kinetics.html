@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading an Enzyme Kinetics Curve | Anmol Adhav</title>
+  <meta name="description" content="Michaelis-Menten kinetics without the common traps: why non-linear fitting beats Lineweaver-Burk, how to read the four inhibition modes, and why an IC50 is not a Ki. With an interactive kinetics lab.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="../tools/index.html">Tools</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page-narrow article">
+    <div class="breadcrumb"><a href="../blog.html">Blog</a> / Biochemistry</div>
+    <h1>Reading an enzyme kinetics curve</h1>
+    <p class="post-meta">January 2027 · Biochemistry · Interactive · ~11 min read</p>
+
+    <p class="lead">
+      Steady-state kinetics is one of the oldest tools in biochemistry and still one of the most misused. A velocity
+      curve looks simple, but three habits quietly distort the numbers that come off it: fitting with the wrong plot,
+      reading the wrong mechanism into an inhibitor, and reporting an IC50 as if it were a constant. Here is how to avoid
+      all three, with a lab you can drive as you read.
+    </p>
+
+    <h2>What the curve actually measures</h2>
+    <p>
+      Hold the enzyme fixed, vary the substrate, and measure the <em>initial</em> velocity v₀ at each concentration. The
+      points trace the Michaelis–Menten hyperbola:
+    </p>
+    <div class="eq">v = V<sub>max</sub> · [S] / (K<sub>m</sub> + [S])</div>
+    <p>
+      V<sub>max</sub> is the rate when every active site is occupied; K<sub>m</sub> is the substrate concentration at
+      half of it. From V<sub>max</sub> and the enzyme concentration you get the turnover number k<sub>cat</sub> =
+      V<sub>max</sub>/[E], and the ratio <strong>k<sub>cat</sub>/K<sub>m</sub></strong> — the specificity constant — is
+      the one number that best ranks how good an enzyme is for a substrate, because it governs the rate at the low
+      concentrations cells actually work at. Crucially, k<sub>cat</sub>/K<sub>m</sub> is just the initial slope of the
+      curve, so it is defined even when you never reach V<sub>max</sub>.
+    </p>
+
+    <h2>Fit the curve, not a straight line</h2>
+    <p>
+      Before cheap non-linear fitting, people linearised the hyperbola so they could use a ruler. The
+      <strong>Lineweaver–Burk</strong> (double-reciprocal) plot is the famous one: plot 1/v against 1/[S] and read
+      V<sub>max</sub> and K<sub>m</sub> off a straight line. It is also the worst of them. Taking reciprocals turns
+      even, constant measurement error into wild scatter at low [S] — exactly where 1/[S] is largest — and compresses
+      the high-[S] points into a huddle near the origin. A straight-line fit then chases the least reliable data, and
+      V<sub>max</sub> and K<sub>m</sub> come out biased.
+    </p>
+    <p>
+      In the lab below, open the <em>Lineweaver–Burk distorts the fit</em> scenario and compare the double-reciprocal
+      numbers with the non-linear fit; turn the noise up and watch them drift apart. Eadie–Hofstee and Hanes–Woolf are
+      better-behaved transforms, but the honest answer is simple: <strong>fit the hyperbola directly by non-linear
+      regression</strong>, and keep the linear plots only as a quick visual check of the mechanism.
+    </p>
+
+    <div class="embed">
+      <div id="enzyme-embed"></div>
+      <p class="embed-caption">Live kinetics lab. Three tabs: Michaelis–Menten, inhibition modes, and IC50 vs Ki. <a href="../tools/enzyme.html">Open full screen</a>.</p>
+    </div>
+
+    <h2>Four ways to inhibit, and how to tell them apart</h2>
+    <p>
+      An inhibitor changes the curve, and <em>how</em> it changes it tells you where it binds. Switch to the
+      <strong>Inhibition modes</strong> tab and step through the four:
+    </p>
+    <ul>
+      <li><strong>Competitive</strong> — binds the free enzyme and competes with substrate. Raises the apparent
+        K<sub>m</sub>, leaves V<sub>max</sub> untouched (enough substrate still wins). Double-reciprocal lines meet on
+        the 1/v axis.</li>
+      <li><strong>Uncompetitive</strong> — binds only the enzyme–substrate complex. Lowers K<sub>m</sub> and
+        V<sub>max</sub> together. Parallel lines.</li>
+      <li><strong>Non-competitive</strong> — binds free enzyme and complex equally. Lowers V<sub>max</sub>, leaves
+        K<sub>m</sub> alone. Lines meet on the 1/[S] axis.</li>
+      <li><strong>Mixed</strong> — binds both, with different affinities. Changes both constants; lines meet off both
+        axes.</li>
+    </ul>
+    <p>
+      The simplest tell is V<sub>max</sub>: anything that touches the ES complex (uncompetitive, non-competitive, mixed)
+      lowers it; a purely competitive inhibitor never does, because saturating substrate always reaches full rate.
+    </p>
+
+    <h2>An IC50 is not a Ki</h2>
+    <p>
+      In screening you usually measure an <strong>IC50</strong>: the inhibitor concentration that halves activity at one
+      substrate concentration. It is quick, but it is not an intrinsic property of the inhibitor — it depends on the
+      [S] you happened to use. For a competitive inhibitor, raising [S] pushes the IC50 up, because substrate
+      out-competes the inhibitor. The <strong>IC50 vs Ki</strong> tab shows the same inhibitor measured at three
+      substrate concentrations: the dose–response slides bodily along the axis.
+    </p>
+    <p>
+      The intrinsic constant is the inhibition constant <strong>Ki</strong>, and the Cheng–Prusoff relation converts
+      one to the other. For a competitive inhibitor:
+    </p>
+    <div class="eq">K<sub>i</sub> = IC50 / (1 + [S] / K<sub>m</sub>)</div>
+    <p>
+      (uncompetitive and non-competitive have their own forms, shown in the tool). The practical upshot: an IC50 is only
+      comparable to another measured at the same [S] relative to K<sub>m</sub>. Screen near [S] ≈ K<sub>m</sub> to keep
+      IC50 within about two-fold of Ki, convert to Ki with Cheng–Prusoff, and when in doubt state the [S] you used. This
+      is the same discipline the <a href="thermal-shift-nanodsf.html">thermal-shift ΔTm</a> and
+      <a href="mst-kd-upper-bound.html">MST</a> posts push: report the constant that does not move, not the number that
+      happens to fall out of one assay.
+    </p>
+
+    <h2>Two traps at the ends of the curve</h2>
+    <p>
+      <strong>Never reaching K<sub>m</sub>.</strong> If solubility or cost caps the titration below K<sub>m</sub>, the
+      hyperbola barely bends, V<sub>max</sub> and K<sub>m</sub> become correlated, and the fit extrapolates a plateau it
+      never saw. Report k<sub>cat</sub>/K<sub>m</sub> (still defined from the low-[S] slope) rather than a shaky
+      V<sub>max</sub>.
+    </p>
+    <p>
+      <strong>Substrate inhibition.</strong> Some enzymes slow down at high substrate, so the velocity rises, peaks,
+      then falls. A plain Michaelis–Menten fit flattens to a wrong V<sub>max</sub>; the right model adds a term,
+      v = V<sub>max</sub>·[S]/(K<sub>m</sub> + [S] + [S]²/K<sub>si</sub>). To characterise it you must sample the
+      <em>rising</em> phase, below the peak at √(K<sub>m</sub>·K<sub>si</sub>) — the <em>Substrate inhibition</em>
+      scenario shows what happens when you don't.
+    </p>
+
+    <h2>A short checklist</h2>
+    <ul>
+      <li>Measure genuine initial velocities — the linear early phase, before substrate depletes or product builds up.</li>
+      <li>Span [S] from well below to several-fold above K<sub>m</sub>; otherwise quote k<sub>cat</sub>/K<sub>m</sub>.</li>
+      <li>Fit the hyperbola non-linearly. Use Lineweaver–Burk to eyeball the mechanism, never to extract the constants.</li>
+      <li>Diagnose inhibition from the V<sub>max</sub>/K<sub>m</sub> pattern, confirmed by the double-reciprocal lines.</li>
+      <li>Report Ki (via Cheng–Prusoff), or state the [S] behind any IC50.</li>
+      <li>Watch for a downturn at high [S]: fit substrate inhibition rather than forcing a plain hyperbola.</li>
+    </ul>
+
+    <h2>How the simulation works</h2>
+    <p>
+      The lab generates idealised steady-state data (single substrate, true initial rates) from the rate laws above and
+      fits them with the same least-squares core as the other BioFit tools, checked against SciPy. Real assays need
+      verified initial-velocity conditions, controls and often more elaborate mechanisms; this is a teaching tool, not a
+      substitute for dedicated kinetics software.
+    </p>
+
+    <p class="muted" style="margin-top:2rem">
+      Related: <a href="mst-kd-upper-bound.html">when your MST Kd is only an upper bound</a> ·
+      <a href="itc-c-value.html">the c-value: what ITC can and cannot measure</a> ·
+      <a href="thermal-shift-nanodsf.html">two ways to melt a protein</a> ·
+      <a href="../tools/index.html">all tools</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="../blog.html">Blog</a></footer>
+
+  <script src="../tools/js/core.js"></script>
+  <script src="../tools/js/plot.js"></script>
+  <script src="../tools/js/enzyme.js"></script>
+  <script>BF.Enzyme.mount(document.getElementById("enzyme-embed"), { module: "mm" });</script>
+</body>
+</html>
