@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITC Lab | Anmol Adhav</title>
+  <meta name="description" content="Interactive isothermal titration calorimetry (ITC) lab: raw thermogram and binding isotherm, the c-value window, and the enthalpy/entropy split that makes ITC unique. Fit your own integrated heats.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Tools</a>
+        <a href="mst.html">MST</a>
+        <a href="spr.html">SPR</a>
+        <a href="itc.html" aria-current="page">ITC</a>
+        <a href="pandda.html">Fragments</a>
+        <a href="tsa.html">Thermal shift</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="breadcrumb"><a href="index.html">Tools</a> / ITC lab</div>
+    <h1>ITC lab</h1>
+    <p class="lead">
+      Isothermal titration calorimetry measures the heat released or absorbed as a ligand binds, injection by
+      injection. From one experiment it gives the stoichiometry, the affinity, and the full thermodynamic signature
+      (ΔH and −TΔS). Set the interaction and the experiment, and watch how the c-value decides whether you can read a
+      Kd at all.
+    </p>
+    <p class="muted">Background: <a href="../blog/itc-c-value.html">The c-value: what ITC can and cannot measure</a></p>
+
+    <div id="itc-tool"></div>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="index.html">Tools</a></footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/plot.js"></script>
+  <script src="js/itc.js"></script>
+  <script>
+    BF.ITC.mount(document.getElementById("itc-tool"), {
+      scenario: new URLSearchParams(location.search).get("scenario") || "textbook",
+      tab: location.hash === "#fit" ? "fit" : "sim"
+    });
+  </script>
+</body>
+</html>

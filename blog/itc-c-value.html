@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The c-value: What ITC Can and Cannot Measure | Anmol Adhav</title>
+  <meta name="description" content="Isothermal titration calorimetry explained through the c-value: why the shape of the isotherm decides whether you get a Kd, what to do with tight binders, and the enthalpy/entropy split that makes ITC unique. With an interactive titration simulator.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="../tools/index.html">Tools</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page-narrow article">
+    <div class="breadcrumb"><a href="../blog.html">Blog</a> / Biophysics</div>
+    <h1>The c-value: what ITC can and cannot measure</h1>
+    <p class="post-meta">January 2027 · Biophysics · Interactive · ~11 min read</p>
+
+    <p class="lead">
+      Isothermal titration calorimetry is the only routine method that measures binding directly, by the heat it
+      releases, with no label, no immobilisation and no reporter. In one experiment it returns the stoichiometry, the
+      affinity, and the full thermodynamic signature. But whether you actually get an affinity out of it hinges on a
+      single dimensionless number, the c-value, and knowing that up front saves a lot of wasted protein.
+    </p>
+
+    <h2>What the instrument does</h2>
+    <p>
+      The protein sits in a small, exquisitely insulated cell. A syringe injects the ligand in a series of small
+      aliquots, and after each injection the calorimeter measures the tiny amount of heat needed to keep the cell at the
+      same temperature as a reference. That heat is proportional to how much new complex formed in that injection. Early
+      on, with most sites free, almost every injected molecule binds and the heat pulses are large; as the protein
+      saturates, less binds and the pulses shrink; past equivalence, only the (ideally small) heat of dilution remains.
+    </p>
+    <p>
+      Integrating each pulse and plotting it against the molar ratio of ligand to protein gives the
+      <strong>binding isotherm</strong>. Its midpoint lies at the stoichiometry N, its total drop is the enthalpy ΔH,
+      and its steepness encodes the affinity. Fitting a binding model to it returns N, ΔH and the association constant,
+      and from the association constant you get ΔG, and hence the entropy term −TΔS.
+    </p>
+
+    <h2>The c-value sets the shape</h2>
+    <p>
+      How steep that isotherm is depends on the c-value:
+    </p>
+    <div class="eq">c = N · [protein] / K<sub>d</sub></div>
+    <p>
+      That is the only knob that controls whether the curve is readable. The classic result (Wiseman, 1989) is that a
+      sigmoid with a usable slope requires roughly <strong>1 &lt; c &lt; 1000</strong>. The simulator below opens in that
+      window; move the <em>Kd</em> and <em>protein concentration</em> sliders and watch the shape respond.
+    </p>
+    <ul>
+      <li><strong>c too high (&gt; ~1000), a tight binder.</strong> Essentially every injected molecule is captured
+        until the protein runs out, so the isotherm is a near-vertical step. You read N and ΔH perfectly, but the step
+        has no measurable slope, so Kd is only an upper limit. A 2&nbsp;nM ligand at 30&nbsp;µM protein (c ≈ 15,000) is
+        the <em>Tight binder</em> scenario in the tool.</li>
+      <li><strong>c too low (&lt; ~1), a weak binder.</strong> The transition is so gradual that Kd and N cannot both be
+        determined; the fit lets them trade off. The <em>Weak binder</em> scenario shows this.</li>
+    </ul>
+    <p>
+      Crucially, c is something you partly control. Within the limits of solubility and detectable heat, raising the
+      protein concentration raises c, and lowering it lowers c. So a tight binder that gives a featureless step at
+      30&nbsp;µM can be pulled back into the measurable window by diluting the protein, and a weak binder can sometimes
+      be rescued by concentrating it.
+    </p>
+
+    <div class="embed">
+      <div id="itc-embed"></div>
+      <p class="embed-caption">Live ITC simulator. The scenario chips walk through the c-value regimes and the common artefacts; <em>Fit your own data</em> takes integrated heats. <a href="../tools/itc.html">Open full screen</a>.</p>
+    </div>
+
+    <h2>When c is stuck too high: the displacement titration</h2>
+    <p>
+      Some interactions are simply too tight to dilute into range; below roughly nanomolar you run out of measurable
+      heat before you reach a usable c. The standard answer is a <strong>competition (displacement) experiment</strong>:
+      pre-saturate the protein with a weaker, well-characterised competitor, then titrate your tight ligand in. The
+      tight ligand now has to displace the competitor, which effectively weakens the apparent affinity into the
+      measurable window, and knowing the competitor's Kd lets you back out the true one. It is more work and needs a
+      good competitor, but it extends ITC down to picomolar.
+    </p>
+
+    <h2>What ITC gives that nothing else does</h2>
+    <p>
+      MST, SPR and thermal shift all report an affinity. ITC reports the affinity <em>and</em> splits the free energy of
+      binding into its enthalpic and entropic parts in the same experiment:
+    </p>
+    <div class="eq">ΔG = −RT ln K<sub>a</sub> = ΔH − TΔS</div>
+    <p>
+      That split is the thermodynamic signature. A large favourable ΔH points to specific contacts, hydrogen bonds and
+      electrostatics; a large favourable −TΔS points to the hydrophobic effect and the release of ordered water. Two
+      ligands can have identical Kd and opposite signatures, and that difference is invisible to every other routine
+      method. In the simulator, the <em>Entropy-driven</em> and <em>Endothermic</em> scenarios have the same affinities
+      as the textbook case but very different (even sign-flipped) heats. Medicinal chemists increasingly use this
+      signature to steer optimisation, since enthalpically-driven binding tends to be more specific.
+    </p>
+
+    <h2>Reading a titration honestly</h2>
+    <ul>
+      <li><strong>Check c before you trust the Kd.</strong> If the isotherm is a step, you have N and ΔH, not an
+        affinity. Report Kd as an upper limit, or run a displacement.</li>
+      <li><strong>Watch the stoichiometry.</strong> N is moles of sites per mole of macromolecule. A value well below 1
+        almost always means your protein is partly inactive or over-quantified, not genuine partial-site binding. ITC's
+        N is a brutally honest assay of your active concentration, which is why it is worth running even when you
+        already know the Kd.</li>
+      <li><strong>Subtract the heat of dilution.</strong> Injecting concentrated ligand into mismatched buffer releases
+        heat all on its own. Match buffers by dialysis and subtract a blank titration (ligand into buffer), or the
+        baseline offset corrupts ΔH. The <em>Dominated by heat of dilution</em> scenario shows what happens if you
+        don't.</li>
+      <li><strong>Reach saturation.</strong> Inject to about twice the stoichiometric ratio so the post-binding baseline
+        is defined; otherwise the fit cannot separate dilution from binding.</li>
+      <li><strong>Mind weak enthalpies.</strong> Nearly entropy-driven binding gives small peaks that the noise can
+        swallow; ITC struggles when |ΔH| is tiny, independent of how tight the binding is.</li>
+    </ul>
+
+    <h2>How the simulation works</h2>
+    <p>
+      Each injection's heat is computed from a single-site binding equilibrium by mass balance, with the cell diluted by
+      a well-mixed overflow model as volume is added. The per-injection heats are integrated into the isotherm and
+      fitted back with the same single-site model (least squares, checked against SciPy) to return N, Kd and ΔH, from
+      which ΔG and −TΔS follow. Real data need blank subtraction and sometimes multi-site or competition models; this is
+      a teaching tool, not a replacement for your instrument's software.
+    </p>
+
+    <p class="muted" style="margin-top:2rem">
+      This completes a set of four binding methods: affinity from
+      <a href="mst-kd-upper-bound.html">MST</a>, kinetics from <a href="spr-artefacts.html">SPR</a>, stability and ΔTm
+      from <a href="thermal-shift-nanodsf.html">thermal shift</a>, and thermodynamics from ITC. Also:
+      <a href="pandda-fragment-occupancy.html">finding a fragment at 25% occupancy</a> ·
+      <a href="../tools/index.html">all tools</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="../blog.html">Blog</a></footer>
+
+  <script src="../tools/js/core.js"></script>
+  <script src="../tools/js/plot.js"></script>
+  <script src="../tools/js/itc.js"></script>
+  <script>BF.ITC.mount(document.getElementById("itc-embed"), { scenario: "textbook" });</script>
+</body>
+</html>
