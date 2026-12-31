@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enzyme Kinetics Lab | Anmol Adhav</title>
+  <meta name="description" content="Interactive enzyme kinetics lab: Michaelis-Menten fitting and linearization pitfalls, inhibition modes, and IC50 vs Ki with the Cheng-Prusoff correction.">
+  <link rel="icon" type="image/png" href="../assets/icons8-scientist-man-skin-type-4-96.png">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">Anmol Adhav</a>
+      <nav aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="index.html">Tools</a>
+        <a href="mst.html">MST</a>
+        <a href="spr.html">SPR</a>
+        <a href="itc.html">ITC</a>
+        <a href="pandda.html">Fragments</a>
+        <a href="tsa.html">Thermal shift</a>
+        <a href="enzyme.html" aria-current="page">Enzyme kinetics</a>
+        <a href="../blog.html">Blog</a>
+      </nav>
+      <button class="theme-btn" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="breadcrumb"><a href="index.html">Tools</a> / Enzyme kinetics lab</div>
+    <h1>Enzyme kinetics lab</h1>
+    <p class="lead">
+      Three pieces of steady-state enzymology: fitting Michaelis–Menten curves (and why the old linear plots mislead),
+      reading the four inhibition modes from their velocity patterns, and the difference between an IC50 and a true Ki.
+    </p>
+
+    <div id="enzyme-tool"></div>
+  </main>
+
+  <footer class="site-footer">© 2026 Anmol Adhav · <a href="../index.html">Portfolio</a> · <a href="index.html">Tools</a></footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/plot.js"></script>
+  <script src="js/enzyme.js"></script>
+  <script>
+    BF.Enzyme.mount(document.getElementById("enzyme-tool"), {
+      module: new URLSearchParams(location.search).get("module") || "mm"
+    });
+  </script>
+</body>
+</html>
